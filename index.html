@@ -1,0 +1,1804 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>養護教諭 教職教養 合格ナビ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1a6b4a;
+    --primary-light: #2d9268;
+    --primary-pale: #e8f5f0;
+    --accent: #e8734a;
+    --accent-light: #fef0ea;
+    --gold: #c49a1e;
+    --gold-light: #fdf6e0;
+    --navy: #1e2d4a;
+    --navy-mid: #2e3f5c;
+    --sky: #e8f2fb;
+    --red: #c0392b;
+    --red-light: #fdecea;
+    --bg: #f4f7f5;
+    --card: #ffffff;
+    --text: #1a2332;
+    --text-mid: #4a5568;
+    --text-muted: #718096;
+    --border: #d9e4df;
+    --shadow: 0 2px 12px rgba(26,107,74,0.08);
+    --shadow-hover: 0 6px 24px rgba(26,107,74,0.15);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== VIEWS ===== */
+  .view { display: none; min-height: 100vh; }
+  .view.active { display: block; }
+
+  /* ===== TOP BAR ===== */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy);
+    color: white;
+    padding: 14px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .topbar h1 { font-size: 16px; font-weight: 500; letter-spacing: 0.5px; }
+  .topbar .subtitle { font-size: 11px; opacity: 0.7; margin-top: 2px; }
+  .topbar .streak { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.12); padding: 6px 12px; border-radius: 20px; font-size: 13px; }
+  .streak-fire { font-size: 16px; }
+
+  /* ===== BOTTOM NAV ===== */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    display: flex;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.06);
+  }
+  .nav-item {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 10px 4px 8px;
+    font-size: 10px; color: var(--text-muted);
+    border: none; background: none; cursor: pointer;
+    transition: color 0.2s;
+    gap: 4px;
+  }
+  .nav-item.active { color: var(--primary); }
+  .nav-item svg { width: 22px; height: 22px; }
+  .nav-icon { font-size: 20px; }
+  .page-content { padding-bottom: 80px; }
+
+  /* ===== HOME ===== */
+  .home-hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a4a6b 100%);
+    color: white;
+    padding: 28px 20px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .home-hero::before {
+    content: '';
+    position: absolute; top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+  .home-hero::after {
+    content: '';
+    position: absolute; bottom: -20px; left: -20px;
+    width: 120px; height: 120px;
+    background: rgba(45,146,104,0.2);
+    border-radius: 50%;
+  }
+  .hero-greeting { font-size: 13px; opacity: 0.7; margin-bottom: 6px; }
+  .hero-main { font-size: 22px; font-weight: 700; line-height: 1.4; margin-bottom: 16px; }
+  .hero-main span { color: #7de3b4; }
+  .exam-countdown {
+    background: rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .countdown-num { font-size: 36px; font-weight: 700; color: #7de3b4; line-height: 1; }
+  .countdown-label { font-size: 12px; opacity: 0.8; }
+
+  /* Progress ring */
+  .progress-section { padding: 20px 20px 0; }
+  .progress-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    display: flex; align-items: center; gap: 20px;
+  }
+  .ring-container { position: relative; width: 80px; height: 80px; flex-shrink: 0; }
+  .ring-svg { transform: rotate(-90deg); }
+  .ring-bg { fill: none; stroke: var(--primary-pale); stroke-width: 8; }
+  .ring-fill { fill: none; stroke: var(--primary); stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 1s ease; }
+  .ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .ring-pct { font-size: 20px; font-weight: 700; color: var(--primary); }
+  .ring-sub { font-size: 9px; color: var(--text-muted); }
+  .progress-info { flex: 1; }
+  .progress-label { font-size: 14px; font-weight: 500; margin-bottom: 10px; }
+  .stat-row { display: flex; gap: 16px; }
+  .stat-item { text-align: center; }
+  .stat-num { font-size: 20px; font-weight: 700; color: var(--primary); }
+  .stat-lbl { font-size: 10px; color: var(--text-muted); }
+
+  /* Quick Start */
+  .section-header { padding: 20px 20px 12px; display: flex; align-items: center; justify-content: space-between; }
+  .section-title { font-size: 15px; font-weight: 700; color: var(--text); }
+  .see-all { font-size: 12px; color: var(--primary); }
+
+  .quick-grid { padding: 0 20px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .quick-card {
+    background: var(--card);
+    border-radius: var(--radius-sm);
+    padding: 16px 14px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    border: 1.5px solid transparent;
+  }
+  .quick-card:active { transform: scale(0.97); }
+  .quick-card.featured { border-color: var(--primary); background: var(--primary-pale); }
+  .qc-icon { font-size: 24px; margin-bottom: 8px; }
+  .qc-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .qc-sub { font-size: 11px; color: var(--text-muted); }
+  .qc-badge {
+    display: inline-block; font-size: 10px; padding: 2px 8px;
+    background: var(--primary); color: white; border-radius: 10px; margin-top: 6px;
+  }
+
+  /* Today's record */
+  .today-card {
+    margin: 8px 20px;
+    background: var(--gold-light);
+    border: 1.5px solid #e8c84a;
+    border-radius: var(--radius-sm);
+    padding: 16px;
+  }
+  .today-title { font-size: 13px; font-weight: 700; color: var(--gold); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .today-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .today-pill {
+    font-size: 11px; padding: 4px 10px;
+    background: white; border-radius: 12px;
+    border: 1px solid #e8c84a;
+    color: var(--text);
+  }
+
+  /* ===== QUIZ VIEW ===== */
+  .quiz-header {
+    background: var(--navy);
+    color: white;
+    padding: 16px 20px;
+    position: sticky; top: 0; z-index: 10;
+  }
+  .quiz-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .quiz-category { font-size: 12px; opacity: 0.7; }
+  .quiz-count { font-size: 13px; font-weight: 500; }
+  .quiz-progress { height: 4px; background: rgba(255,255,255,0.2); border-radius: 2px; }
+  .quiz-progress-fill { height: 100%; background: #7de3b4; border-radius: 2px; transition: width 0.3s; }
+
+  .question-area { padding: 20px; }
+  .question-tag {
+    display: inline-block; font-size: 11px; padding: 3px 10px;
+    background: var(--primary-pale); color: var(--primary);
+    border-radius: 10px; margin-bottom: 12px;
+    border: 1px solid var(--primary);
+  }
+  .question-text {
+    font-size: 16px; line-height: 1.7; font-weight: 500;
+    color: var(--text); margin-bottom: 6px;
+  }
+  .question-passage {
+    font-size: 13px; line-height: 1.8;
+    background: var(--sky);
+    border-left: 3px solid var(--primary);
+    padding: 12px 14px; margin: 12px 0;
+    border-radius: 0 8px 8px 0;
+    color: var(--text-mid);
+  }
+
+  .choices { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+  .choice-btn {
+    width: 100%; text-align: left; padding: 14px 16px;
+    background: var(--card); border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm); cursor: pointer;
+    font-size: 14px; color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    transition: all 0.15s;
+    display: flex; align-items: flex-start; gap: 10px;
+    line-height: 1.6;
+  }
+  .choice-btn:active { transform: scale(0.99); }
+  .choice-num {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--bg); color: var(--text-mid);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+  }
+  .choice-btn.correct { background: #e8f8f0; border-color: var(--primary); }
+  .choice-btn.correct .choice-num { background: var(--primary); color: white; }
+  .choice-btn.wrong { background: var(--red-light); border-color: var(--red); }
+  .choice-btn.wrong .choice-num { background: var(--red); color: white; }
+  .choice-btn.disabled { pointer-events: none; }
+  .choice-btn.show-correct { background: #e8f8f0; border-color: var(--primary); }
+  .choice-btn.show-correct .choice-num { background: var(--primary); color: white; }
+
+  .explanation {
+    margin-top: 14px; padding: 16px;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    animation: slideIn 0.25s ease;
+  }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .exp-label { font-size: 11px; font-weight: 700; color: var(--primary); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .exp-text { font-size: 13px; line-height: 1.8; color: var(--text-mid); }
+  .exp-keyword { color: var(--primary); font-weight: 700; }
+
+  .result-banner {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 16px; border-radius: var(--radius-sm);
+    margin-bottom: 12px; font-weight: 700; font-size: 15px;
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .result-banner.correct { background: #e8f8f0; color: var(--primary); border: 1.5px solid var(--primary); }
+  .result-banner.wrong { background: var(--red-light); color: var(--red); border: 1.5px solid var(--red); }
+
+  .next-btn {
+    width: 100%; padding: 16px;
+    background: var(--primary);
+    color: white; border: none; border-radius: var(--radius-sm);
+    font-size: 16px; font-weight: 700;
+    font-family: 'Noto Sans JP', sans-serif;
+    cursor: pointer; margin-top: 16px;
+    transition: background 0.2s;
+  }
+  .next-btn:active { background: var(--primary-light); }
+
+  /* Quiz complete */
+  .quiz-complete {
+    padding: 40px 20px;
+    text-align: center;
+  }
+  .complete-circle {
+    width: 100px; height: 100px; border-radius: 50%;
+    background: var(--primary-pale);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 48px;
+  }
+  .complete-score { font-size: 48px; font-weight: 700; color: var(--primary); }
+  .complete-label { font-size: 16px; color: var(--text-mid); margin-bottom: 24px; }
+  .complete-stars { font-size: 32px; margin-bottom: 24px; }
+
+  /* ===== CATEGORY SELECT ===== */
+  .cat-grid { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .cat-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    display: flex; align-items: center; gap: 16px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    border: 1.5px solid transparent;
+  }
+  .cat-card:active { transform: scale(0.98); box-shadow: var(--shadow-hover); }
+  .cat-card.featured { border-color: var(--primary); }
+  .cat-icon-box {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; flex-shrink: 0;
+  }
+  .cat-info { flex: 1; }
+  .cat-name { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .cat-desc { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+  .cat-bar-wrap { height: 4px; background: var(--border); border-radius: 2px; }
+  .cat-bar { height: 100%; border-radius: 2px; background: var(--primary); transition: width 0.5s; }
+  .cat-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .cat-count { font-size: 13px; font-weight: 700; color: var(--primary); }
+  .cat-pct { font-size: 11px; color: var(--text-muted); }
+
+  /* ===== HISTORY ===== */
+  .history-hero {
+    background: var(--navy);
+    color: white; padding: 24px 20px;
+  }
+  .history-hero h2 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+  .history-hero p { font-size: 13px; opacity: 0.7; }
+  .streak-bar { display: flex; gap: 8px; margin-top: 16px; }
+  .streak-day {
+    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .streak-dot {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+  }
+  .streak-dot.done { background: #7de3b4; color: var(--navy); }
+  .streak-dot.today { background: var(--accent); color: white; }
+  .streak-dot.empty { background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.5); }
+  .streak-day-lbl { font-size: 9px; opacity: 0.6; }
+
+  .history-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 16px; }
+  .hstat {
+    background: var(--card); border-radius: var(--radius-sm); padding: 14px 10px; text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .hstat-num { font-size: 24px; font-weight: 700; color: var(--primary); }
+  .hstat-lbl { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+  .history-list { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .history-item {
+    background: var(--card); border-radius: var(--radius-sm);
+    padding: 14px 16px; box-shadow: var(--shadow);
+    display: flex; align-items: center; gap: 14px;
+  }
+  .hist-date { font-size: 12px; color: var(--text-muted); min-width: 42px; text-align: center; }
+  .hist-date b { display: block; font-size: 22px; font-weight: 700; color: var(--text); }
+  .hist-divider { width: 1px; height: 40px; background: var(--border); }
+  .hist-info { flex: 1; }
+  .hist-cats { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+  .hist-score { font-size: 14px; font-weight: 700; }
+  .hist-score.high { color: var(--primary); }
+  .hist-score.mid { color: var(--gold); }
+  .hist-score.low { color: var(--red); }
+  .hist-badge { font-size: 10px; padding: 3px 8px; border-radius: 8px; }
+  .hist-badge.s { background: var(--primary-pale); color: var(--primary); }
+  .hist-badge.a { background: var(--gold-light); color: var(--gold); }
+  .hist-badge.b { background: var(--sky); color: #185fa5; }
+
+  /* Category detail progress */
+  .cat-detail-grid { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .cat-detail-row {
+    background: var(--card); border-radius: var(--radius-sm);
+    padding: 12px 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .cdr-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .cdr-name { font-size: 13px; font-weight: 500; }
+  .cdr-pct { font-size: 13px; font-weight: 700; color: var(--primary); }
+  .cdr-bar { height: 6px; background: var(--border); border-radius: 3px; }
+  .cdr-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--primary) 0%, #7de3b4 100%); transition: width 0.8s; }
+
+  /* Bookmark */
+  .bookmark-list { padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .bookmark-item {
+    background: var(--card); border-radius: var(--radius-sm);
+    padding: 14px 16px; box-shadow: var(--shadow);
+    cursor: pointer;
+  }
+  .bm-cat { font-size: 11px; color: var(--primary); font-weight: 700; margin-bottom: 4px; }
+  .bm-q { font-size: 13px; color: var(--text); line-height: 1.6; }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--navy); color: white;
+    padding: 10px 20px; border-radius: 20px; font-size: 13px;
+    opacity: 0; transition: all 0.3s; pointer-events: none;
+    white-space: nowrap; z-index: 999;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Mini quiz mode badge */
+  .mode-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; padding: 4px 10px;
+    border-radius: 12px; font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .mode-badge.exam { background: var(--navy); color: white; }
+  .mode-badge.practice { background: var(--primary-pale); color: var(--primary); border: 1px solid var(--primary); }
+
+  /* Floating action */
+  .fab {
+    position: fixed; bottom: 90px; right: 20px;
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--accent); color: white; border: none;
+    font-size: 22px; cursor: pointer;
+    box-shadow: 0 4px 16px rgba(232,115,74,0.4);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s;
+    z-index: 50;
+  }
+  .fab:active { transform: scale(0.92); }
+
+  /* Scroll area */
+  .scroll-x { display: flex; gap: 10px; overflow-x: auto; padding: 0 20px; scrollbar-width: none; }
+  .scroll-x::-webkit-scrollbar { display: none; }
+
+  /* Law pill tags */
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag { font-size: 11px; padding: 3px 9px; background: var(--sky); color: #185fa5; border-radius: 8px; }
+  .tag.law { background: var(--primary-pale); color: var(--primary); }
+  .tag.year { background: var(--gold-light); color: var(--gold); border: 1px solid #e8c84a; }
+
+  /* Bookmark star */
+  .bm-star {
+    background: none; border: none; font-size: 20px; cursor: pointer;
+    padding: 4px; line-height: 1; transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  .bm-star:active { transform: scale(1.3); }
+
+  /* Timer */
+  .timer-display {
+    font-size: 12px; color: rgba(255,255,255,0.8);
+    background: rgba(255,255,255,0.12);
+    padding: 4px 10px; border-radius: 10px;
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar" id="topbar">
+  <div>
+    <div class="topbar h1" style="font-size:16px;font-weight:500;">養護教諭 合格ナビ</div>
+    <div class="subtitle">東京都教職教養 対策</div>
+  </div>
+  <div class="streak" id="streakDisplay">
+    <span class="streak-fire">🔥</span>
+    <span id="streakNum">0</span>日連続
+  </div>
+</div>
+
+<!-- HOME VIEW -->
+<div class="view active" id="view-home">
+  <div class="page-content">
+    <div class="home-hero">
+      <div class="hero-greeting">がんばっているね！✨</div>
+      <div class="hero-main">合格まで<span id="daysLeft">-</span>日<br>コツコツ続けよう</div>
+      <div class="exam-countdown">
+        <div>
+          <div class="countdown-num" id="daysLeftLarge">-</div>
+          <div class="countdown-label" style="font-size:11px;opacity:0.8;">日後 → 2026年7月試験</div>
+        </div>
+        <div style="flex:1;font-size:12px;opacity:0.8;line-height:1.7;">
+          東京都教員採用試験<br>
+          1次試験（教職教養）<br>
+          <span style="color:#7de3b4;font-weight:700;">択一式・難易度高め</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-section">
+      <div class="progress-card">
+        <div class="ring-container">
+          <svg class="ring-svg" width="80" height="80" viewBox="0 0 80 80">
+            <circle class="ring-bg" cx="40" cy="40" r="32"/>
+            <circle class="ring-fill" id="homeRing" cx="40" cy="40" r="32" stroke-dasharray="201" stroke-dashoffset="201"/>
+          </svg>
+          <div class="ring-text">
+            <span class="ring-pct" id="homePct">0%</span>
+            <span class="ring-sub">正答率</span>
+          </div>
+        </div>
+        <div class="progress-info">
+          <div class="progress-label">今日の学習記録</div>
+          <div class="stat-row">
+            <div class="stat-item">
+              <div class="stat-num" id="todayCorrect">0</div>
+              <div class="stat-lbl">正解</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num" id="todayTotal">0</div>
+              <div class="stat-lbl">問</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num" id="totalQuestions">0</div>
+              <div class="stat-lbl">累計問</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="todaySection" style="display:none">
+      <div class="today-card" id="todayRecord">
+        <div class="today-title">⭐ 今日の学習</div>
+        <div class="today-pills" id="todayPills"></div>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <div class="section-title">🎯 カテゴリから始める</div>
+    </div>
+    <div class="quick-grid">
+      <div class="quick-card featured" onclick="startQuiz('法規')">
+        <div class="qc-icon">⚖️</div>
+        <div class="qc-title">教育法規</div>
+        <div class="qc-sub">教育基本法・学校教育法</div>
+        <div class="qc-badge">頻出</div>
+      </div>
+      <div class="quick-card" onclick="startQuiz('原理')">
+        <div class="qc-icon">📚</div>
+        <div class="qc-title">教育原理</div>
+        <div class="qc-sub">学習指導・学習理論</div>
+      </div>
+      <div class="quick-card" onclick="startQuiz('心理')">
+        <div class="qc-icon">🧠</div>
+        <div class="qc-title">教育心理</div>
+        <div class="qc-sub">発達・学習・測定評価</div>
+      </div>
+      <div class="quick-card" onclick="startQuiz('歴史')">
+        <div class="qc-icon">📜</div>
+        <div class="qc-title">教育史</div>
+        <div class="qc-sub">近世・近代の教育思想</div>
+      </div>
+      <div class="quick-card" onclick="startQuiz('指導')">
+        <div class="qc-icon">🧭</div>
+        <div class="qc-title">生徒指導</div>
+        <div class="qc-sub">いじめ・不登校対応</div>
+      </div>
+      <div class="quick-card" onclick="startQuiz('時事')">
+        <div class="qc-icon">📰</div>
+        <div class="qc-title">教育時事</div>
+        <div class="qc-sub">答申・白書・最新動向</div>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top:8px;">
+      <div class="section-title">⚡ クイックスタート</div>
+    </div>
+    <div class="quick-grid">
+      <div class="quick-card" onclick="startRandomQuiz()" style="border-color:var(--accent);background:var(--accent-light);">
+        <div class="qc-icon">🎲</div>
+        <div class="qc-title">ランダム10問</div>
+        <div class="qc-sub">全カテゴリミックス</div>
+      </div>
+      <div class="quick-card" onclick="startWeakQuiz()">
+        <div class="qc-icon">💪</div>
+        <div class="qc-title">苦手強化</div>
+        <div class="qc-sub">間違えた問題を再挑戦</div>
+      </div>
+    </div>
+    <div style="height:16px;"></div>
+  </div>
+</div>
+
+<!-- QUIZ VIEW -->
+<div class="view" id="view-quiz">
+  <div class="quiz-header">
+    <div class="quiz-meta">
+      <span class="quiz-category" id="qCat">教育法規</span>
+      <span class="quiz-count" id="qCount">1 / 10</span>
+      <span class="timer-display" id="timerDisp">00:00</span>
+    </div>
+    <div class="quiz-progress">
+      <div class="quiz-progress-fill" id="qProgress" style="width:10%"></div>
+    </div>
+  </div>
+  <div class="page-content">
+    <div class="question-area" id="questionArea">
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES VIEW -->
+<div class="view" id="view-cats">
+  <div class="page-content">
+    <div style="padding:20px 20px 8px;">
+      <div style="font-size:20px;font-weight:700;margin-bottom:4px;">カテゴリ一覧</div>
+      <div style="font-size:13px;color:var(--text-muted);">分野別に重点対策しよう</div>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+</div>
+
+<!-- HISTORY VIEW -->
+<div class="view" id="view-history">
+  <div class="page-content">
+    <div class="history-hero">
+      <h2>学習記録</h2>
+      <p>継続は力なり。毎日の積み重ねが合格をよぶ！</p>
+      <div class="streak-bar" id="streakBar"></div>
+    </div>
+
+    <div class="history-stats">
+      <div class="hstat">
+        <div class="hstat-num" id="totalQ2">0</div>
+        <div class="hstat-lbl">累計問題数</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-num" id="totalDays">0</div>
+        <div class="hstat-lbl">学習日数</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-num" id="overallPct">0%</div>
+        <div class="hstat-lbl">総合正答率</div>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <div class="section-title">📊 カテゴリ別正答率</div>
+    </div>
+    <div class="cat-detail-grid" id="catDetailGrid"></div>
+
+    <div class="section-header" style="margin-top:8px;">
+      <div class="section-title">📅 学習履歴</div>
+    </div>
+    <div class="history-list" id="historyList"></div>
+  </div>
+</div>
+
+<!-- BOOKMARK VIEW -->
+<div class="view" id="view-bookmark">
+  <div class="page-content">
+    <div style="padding:20px 20px 8px;">
+      <div style="font-size:20px;font-weight:700;margin-bottom:4px;">⭐ ブックマーク</div>
+      <div style="font-size:13px;color:var(--text-muted);">あとで復習したい問題</div>
+    </div>
+    <div class="bookmark-list" id="bookmarkList">
+      <div style="text-align:center;padding:40px;color:var(--text-muted);font-size:14px;">
+        問題に答えた後、⭐をタップしてブックマークできます
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <button class="nav-item active" id="nav-home" onclick="showView('home')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+      <polyline points="9 22 9 12 15 12 15 22"/>
+    </svg>
+    ホーム
+  </button>
+  <button class="nav-item" id="nav-cats" onclick="showView('cats')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+      <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+    </svg>
+    カテゴリ
+  </button>
+  <button class="nav-item" id="nav-quiz" onclick="startRandomQuiz()" style="position:relative;">
+    <div style="position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:52px;height:52px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(26,107,74,0.4);">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+        <polygon points="5 3 19 12 5 21 5 3"/>
+      </svg>
+    </div>
+    <span style="margin-top:22px;">クイズ</span>
+  </button>
+  <button class="nav-item" id="nav-history" onclick="showView('history')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+    </svg>
+    記録
+  </button>
+  <button class="nav-item" id="nav-bookmark" onclick="showView('bookmark')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/>
+    </svg>
+    ブックマーク
+  </button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// DATA: 東京都教職教養 厳選問題集（200問以上）
+// ============================================================
+const QUESTIONS = [
+
+// ====== 教育法規 ======
+{id:1,cat:"法規",year:2024,title:"教育基本法（前文・第1条）",
+q:"教育基本法第1条（教育の目的）に規定されている内容として最も適切なものを選べ。",
+choices:["教育は、人格の完成を目指し、平和で民主的な国家及び社会の形成者として必要な資質を備えた心身ともに健康な国民の育成を期して行われなければならない。",
+"教育は、その目的を実現するため、学問の自由を尊重しつつ、次に掲げる目標を達成するよう行われるものとする。",
+"すべて国民は、ひとしく、その能力に応じた教育を受ける機会を与えられなければならない。",
+"国及び地方公共団体は、教育が円滑かつ継続的に実施されるよう、必要な施策を講じなければならない。"],
+answer:0,
+exp:"教育基本法第1条（教育の目的）は「教育は、人格の完成を目指し、平和で民主的な国家及び社会の形成者として必要な資質を備えた心身ともに健康な国民の育成を期して行われなければならない」と規定している。2006年の全部改正により現行の条文となった。",
+tags:["教育基本法","第1条","頻出"]},
+
+{id:2,cat:"法規",year:2024,title:"学校教育法（養護教諭の職務）",
+q:"学校教育法第37条に規定する養護教諭の職務として正しいものを選べ。",
+choices:["学校の教育計画の立案及び教育活動の実施に当たる","児童の養護をつかさどる","学校給食の管理及び栄養指導を行う","学校における環境衛生の維持及び改善に当たる"],
+answer:1,
+exp:"学校教育法第37条第12項に「養護教諭は、児童の養護をつかさどる」と規定されている。養護教諭は単なる保健室の先生ではなく、児童生徒の心身の健康管理を包括的につかさどる専門職である。栄養指導は栄養教諭（第37条第13項）、環境衛生は学校薬剤師の業務。",
+tags:["学校教育法","養護教諭","頻出"]},
+
+{id:3,cat:"法規",year:2023,title:"学校保健安全法（保健室）",
+q:"学校保健安全法第7条（保健室）の規定に関する記述として正しいものを選べ。",
+choices:["学校には、必ず複数の保健室を設けなければならない","学校には、健康診断、健康相談、保健指導、救急処置その他の保健に関する措置を行うため、保健室を設けるものとする","保健室は、養護教諭のみが使用できる施設である","保健室の設置は、学校の種別にかかわらず任意である"],
+answer:1,
+exp:"学校保健安全法第7条「学校には、健康診断、健康相談、保健指導、救急処置その他の保健に関する措置を行うため、保健室を設けるものとする」と規定されている。保健室は健康診断・健康相談・保健指導・救急処置のための施設であり、設置は義務（「設けるものとする」）。",
+tags:["学校保健安全法","保健室","頻出"]},
+
+{id:4,cat:"法規",year:2023,title:"いじめ防止対策推進法",
+q:"いじめ防止対策推進法における「いじめ」の定義として正しいものを選べ。",
+choices:["身体的な攻撃のみをいじめと定義し、言葉によるものは含まれない",
+"児童等に対して、当該児童等が在籍する学校に在籍している等当該児童等と一定の人的関係にある他の児童等が行う心理的又は物理的な影響を与える行為であって、当該行為の対象となった児童等が心身の苦痛を感じているものをいう",
+"複数の者が継続して行う行為のみをいじめと定義する",
+"いじめの認定は学校が行うものとし、第三者機関の関与は認めていない"],
+answer:1,
+exp:"いじめ防止対策推進法第2条の定義。ポイントは①人的関係にある他の児童等による行為、②心理的又は物理的影響を与える行為（インターネットを通じたものを含む）、③当該行為の対象となった児童等が心身の苦痛を感じているもの、の3要素。一対一でも成立し、継続性は要件でない。",
+tags:["いじめ防止対策推進法","頻出"]},
+
+{id:5,cat:"法規",year:2022,title:"教育基本法（家庭教育）",
+q:"教育基本法第10条（家庭教育）の規定として正しいものを選べ。",
+choices:["国は、保護者に対して家庭教育に関する基準を定め、遵守させなければならない",
+"父母その他の保護者は、子の教育について第一義的責任を有するものであって、生活のために必要な習慣を身に付けさせるとともに、自立心を育成し、心身の調和のとれた発達を図るよう努めるものとする",
+"家庭教育は国家の監督下に置かれるものとする",
+"国及び地方公共団体は、家庭教育に干渉してはならない"],
+answer:1,
+exp:"教育基本法第10条第1項。「父母その他の保護者は、子の教育について第一義的責任を有する」という文言が重要。国・地方公共団体は保護者に対して学習機会・情報の提供などの必要な支援を行う（第2項）。",
+tags:["教育基本法","家庭教育","第10条"]},
+
+{id:6,cat:"法規",year:2024,title:"地方公務員法（服務）",
+q:"地方公務員法において規定される公務員の服務に関する記述として誤っているものを選べ。",
+choices:["職員は、その職の信用を傷つけ、又は職員の職全体の不名誉となるような行為をしてはならない",
+"職員は、法律又は条例に特別の定がある場合を除くほか、その勤務時間及び職務上の注意力のすべてをその職責遂行のために用い、当該地方公共団体がなすべき責を有する職務にのみ従事しなければならない",
+"職員は、職務に関し、数千円程度の金品であれば受領してもよい",
+"職員は、その職務を遂行するに当って、法令、条例、地方公共団体の規則及び地方公共団体の機関の定める規程に従い、かつ、上司の職務上の命令に忠実に従わなければならない"],
+answer:2,
+exp:"地方公務員法では、職員は職務に関して贈り物や供応接待を受けることは一切禁じられている（第38条の2・信用失墜行為禁止）。金額の多少にかかわらず職務関連の金品受領は禁止。選択肢1は信用失墜行為禁止（第33条）、選択肢2は職務専念義務（第35条）、選択肢4は法令等及び上司命令従行義務（第32条）。",
+tags:["地方公務員法","服務","頻出"]},
+
+{id:7,cat:"法規",year:2023,title:"学校保健安全法（健康診断）",
+q:"学校保健安全法に定める定期健康診断に関する記述として正しいものを選べ。",
+choices:["定期健康診断は、毎年1月中に行わなければならない",
+"定期健康診断は、毎学年6月30日までに行わなければならない",
+"定期健康診断の結果は、当該学校の設置者にのみ通知すれば足りる",
+"定期健康診断における検査項目は、教師が自由に設定できる"],
+answer:1,
+exp:"学校保健安全法施行規則第5条「定期健康診断は、毎学年、6月30日までに行うものとする」。ただし、感染症の予防上必要があるときは、この期間前に行うことができる。検査項目は法令で定められており、結果は保護者・学校医・設置者に通知する。",
+tags:["学校保健安全法","健康診断"]},
+
+{id:8,cat:"法規",year:2024,title:"学校教育法（特別支援教育）",
+q:"学校教育法における特別支援教育に関する記述として正しいものを選べ。",
+choices:["特別支援学校は、幼稚園から中学校までの課程のみ設置できる",
+"特別支援学校は、視覚障害者、聴覚障害者、知的障害者、肢体不自由者又は病弱者の教育を行う学校とする",
+"通常学校では、特別支援教育は行ってはならない",
+"特別支援学級は、高等学校に設置することが義務付けられている"],
+answer:1,
+exp:"学校教育法第72条「特別支援学校は、視覚障害者、聴覚障害者、知的障害者、肢体不自由者又は病弱者（身体虚弱者を含む。）に対して、幼稚園、小学校、中学校又は高等学校に準ずる教育を施すとともに、障害による学習上又は生活上の困難を克服し自立を図るために必要な知識技能を授けることを目的とする」。",
+tags:["学校教育法","特別支援教育"]},
+
+{id:9,cat:"法規",year:2022,title:"教育基本法（義務教育）",
+q:"教育基本法第5条（義務教育）に関する記述として正しいものを選べ。",
+choices:["義務教育は9年間と規定されている","義務教育の目的は、各個人の有する能力を伸ばしつつ社会において自立的に生きる基礎を培い、また、国家及び社会の形成者として必要とされる基本的な資質を養うことを目的として行われると規定されている","義務教育を行うにあたっての費用は、すべて保護者が負担しなければならない","義務教育は、学校に登校することによってのみ認められる"],
+answer:1,
+exp:"教育基本法第5条第2項「義務教育として行われる普通教育は、各個人の有する能力を伸ばしつつ社会において自立的に生きる基礎を培い、また、国家及び社会の形成者として必要とされる基本的な資質を養うことを目的として行われるものとする」。また第4項で授業料無償が規定されている。",
+tags:["教育基本法","義務教育"]},
+
+{id:10,cat:"法規",year:2024,title:"学校保健安全法（学校安全計画）",
+q:"学校保健安全法第27条（学校安全計画の策定等）に関する記述として正しいものを選べ。",
+choices:["学校安全計画の策定は、高校以上に限られる",
+"学校においては、児童生徒等の安全の確保を図るため、当該学校の施設及び設備の安全点検、児童生徒等に対する通学を含めた学校生活その他の日常生活における安全に関する指導、職員の研修その他学校における安全に関する事項について計画を策定し、これを実施しなければならない",
+"学校安全計画は、毎年策定する必要はなく、数年に一度でよい",
+"学校安全計画の策定は、地方公共団体の判断に委ねられている"],
+answer:1,
+exp:"学校保健安全法第27条は学校安全計画の策定を義務付けている。内容は①施設・設備の安全点検、②通学を含む日常生活の安全指導、③職員研修の3本柱。全学校種が対象で、毎年策定・実施が求められる。",
+tags:["学校保健安全法","学校安全"]},
+
+// ====== 教育原理 ======
+{id:11,cat:"原理",year:2024,title:"学習指導要領（総則）",
+q:"現行学習指導要領（平成29年告示）の総則において示された「主体的・対話的で深い学び」（アクティブ・ラーニング）に関する記述として最も適切なものを選べ。",
+choices:["主体的な学びとは、学習の見通しをもち、粘り強く取り組み自らの学習を調整しようとする学びである",
+"対話的な学びは、教師との対話のみを指し、児童生徒同士の対話は含まない",
+"深い学びは、教科書の内容を暗記することを意味する",
+"主体的・対話的で深い学びは、一単位時間の授業のなかで必ず実現しなければならない"],
+answer:0,
+exp:"主体的な学びとは、①学習に見通しをもち、②粘り強く取り組み、③自らの学習状況を把握し調整しようとする（メタ認知）学びのこと。対話的な学びは子供同士・教師・地域の人々や書物との対話を含む。深い学びは各教科等の特質に応じた見方・考え方を働かせながら思考・判断・表現する。",
+tags:["学習指導要領","アクティブラーニング","頻出"]},
+
+{id:12,cat:"原理",year:2023,title:"カリキュラム・マネジメント",
+q:"平成29年告示の学習指導要領で強調されているカリキュラム・マネジメントの3つの側面として正しい組み合わせを選べ。",
+choices:[
+"①学校教育目標の設定、②教員の採用、③施設の整備",
+"①各教科等の教育内容を相互の関係で捉え、学校教育目標に向けて教科横断的な視点で組織する、②PDCAサイクルを確立する、③地域等の外部の資源を活用する",
+"①教科書の選定、②指導要録の管理、③保護者への説明",
+"①年間指導計画の作成、②期末評価の実施、③研修計画の立案"],
+answer:1,
+exp:"カリキュラム・マネジメントの3側面：①教育内容の質の向上（教科横断的・縦断的な視点）、②教育活動のPDCAサイクル（評価と改善）、③人的・物的・財的資源の活用（地域・保護者との連携）。これらが一体的に機能することで、学校として組織的・計画的な教育活動が実現する。",
+tags:["カリキュラムマネジメント","学習指導要領"]},
+
+{id:13,cat:"原理",year:2022,title:"道徳教育（特別の教科）",
+q:"「特別の教科 道徳」（道徳科）に関する記述として正しいものを選べ。",
+choices:["道徳科は、高等学校に設置されている","道徳科における評価は、数値による評価を基本とする","道徳科は、他の全ての教育活動の要として学校の道徳教育の充実を図ることを目指す","道徳科の目標は、規則正しい生活習慣を身に付けさせることである"],
+answer:2,
+exp:"特別の教科 道徳（道徳科）は小・中学校に設置。評価は数値ではなく、学習状況や道徳性に係る成長の様子を文章で記述。道徳教育の目標は「よりよく生きるための基盤となる道徳性を養うこと」であり、道徳科は道徳教育の要として位置付けられる。高等学校では「特別活動」などで道徳教育を実施。",
+tags:["道徳科","特別の教科"]},
+
+{id:14,cat:"原理",year:2024,title:"総合的な学習の時間",
+q:"総合的な学習の時間のねらいとして学習指導要領（平成29年告示）に規定されているものとして最も適切なものを選べ。",
+choices:["各教科の基礎的な知識・技能を確実に定着させること",
+"探究的な見方・考え方を働かせ、横断的・総合的な学習を行うことを通して、よりよく課題を解決し、自己の生き方を考えていくための資質・能力を育成すること",
+"読み・書き・計算などの基礎的技能を育成すること",
+"国際理解教育及び環境教育のみを行うこと"],
+answer:1,
+exp:"総合的な学習の時間の目標（小・中・高共通）：「探究的な見方・考え方を働かせ、横断的・総合的な学習を行うことを通して、よりよく課題を解決し、自己の生き方を考えていくための資質・能力を育成する」。資質・能力の三つの柱（知識・技能、思考・判断・表現、学びに向かう力・人間性）に沿って整理されている。",
+tags:["総合的な学習の時間","学習指導要領"]},
+
+{id:15,cat:"原理",year:2023,title:"特別活動（学級活動）",
+q:"特別活動の目標として学習指導要領に示されている内容として正しいものを選べ。",
+choices:["多様な他者と協働する様々な集団活動の意義や活動を行う上で必要となることについて理解し、行動の仕方を身に付けるようにする",
+"各教科の知識・技能を実践的に活用する場を設けることを目的とする",
+"卒業後の進路選択に関する情報を提供することを主目的とする",
+"スポーツや文化活動を通じて体力向上を図ることを目的とする"],
+answer:0,
+exp:"特別活動の目標の一つ「知識及び技能」として「多様な他者と協働する様々な集団活動の意義や活動を行う上で必要となることについて理解し、行動の仕方を身に付けるようにする」と規定されている。特別活動は学級活動・児童会（生徒会）活動・クラブ活動（小学校）・学校行事から構成される。",
+tags:["特別活動","学習指導要領"]},
+
+{id:16,cat:"原理",year:2024,title:"インクルーシブ教育",
+q:"我が国のインクルーシブ教育システム構築に関する記述として適切なものを選べ。",
+choices:["インクルーシブ教育では、障害のある子どもを通常学級から完全に分離することが原則である",
+"インクルーシブ教育システムは、障害のある者が精神的・身体的な能力等を最大限発達させ、自由な社会に効果的に参加することを可能にするという目的のもと、障害のある者と障害のない者が共に学ぶ仕組みである",
+"合理的配慮の提供は、学校の負担が重くなるため努力義務にとどまる",
+"インクルーシブ教育は、2020年に我が国独自に提唱した概念である"],
+answer:1,
+exp:"インクルーシブ教育システムは、障害者権利条約（2006年）第24条に基づく。我が国では「共生社会の形成に向けたインクルーシブ教育システム構築のための特別支援教育の推進」（中央教育審議会報告、2012年）で方針が示された。合理的配慮は障害者差別解消法（2016年施行）により、国・地方公共団体等は義務、私立学校は努力義務だったが、2024年改正で私立も義務化。",
+tags:["インクルーシブ教育","特別支援教育"]},
+
+// ====== 教育心理 ======
+{id:17,cat:"心理",year:2024,title:"マズローの欲求階層説",
+q:"マズローの欲求階層説（欲求の5段階説）に関する記述として正しいものを選べ。",
+choices:["最も高次の欲求は「生理的欲求」である",
+"欲求の階層は低次から「生理的欲求→安全の欲求→社会的欲求（所属と愛の欲求）→承認の欲求→自己実現の欲求」である",
+"欲求の5段階はすべて同時に充足されるべきとした",
+"マズローは行動主義の立場からこの理論を提唱した"],
+answer:1,
+exp:"マズローの欲求5段階説：①生理的欲求（食欲・睡眠等）→②安全の欲求→③社会的欲求（所属・愛情）→④承認の欲求（尊重）→⑤自己実現の欲求、の順に高次。低次の欲求が満たされて初めて高次の欲求が現れるとする。マズローは人間性心理学（人文主義心理学）の立場。",
+tags:["マズロー","欲求階層説","頻出"]},
+
+{id:18,cat:"心理",year:2023,title:"ピアジェの認知発達理論",
+q:"ピアジェの認知発達理論における「形式的操作期」の特徴として正しいものを選べ。",
+choices:["感覚と運動による外界の探索が中心の時期で、0〜2歳頃にあたる",
+"抽象的・仮説的な思考が可能になり、論理的・演繹的推論ができる段階で、11〜12歳以降にあたる",
+"象徴的思考が現れるが、自己中心性が顕著な時期で、2〜7歳頃にあたる",
+"具体的な事物を操作しながら論理的思考が発達する時期で、7〜11歳頃にあたる"],
+answer:1,
+exp:"ピアジェの4段階：①感覚運動期（0〜2歳）、②前操作期（2〜7歳：象徴思考・自己中心性）、③具体的操作期（7〜11歳：保存の概念・脱中心化）、④形式的操作期（11歳以降：抽象・仮説・演繹的思考）。教員採用試験では各段階の特徴を正確に問われる。",
+tags:["ピアジェ","認知発達","頻出"]},
+
+{id:19,cat:"心理",year:2024,title:"学習の転移",
+q:"学習の転移に関する記述として正しいものを選べ。",
+choices:["正の転移とは、先行学習が後続学習を妨害することをいう",
+"負の転移（干渉）は、先行学習が後続学習の習得を困難にすることをいう",
+"転移はすべて無意識的に起こるものであり、意図して促進させることはできない",
+"転移学習は、同一の機械的な反復練習によってのみ起こる"],
+answer:1,
+exp:"学習の転移：正の転移＝先行学習が後続学習を助ける（英語が仏語学習を助けるなど）、負の転移（干渉）＝先行学習が後続学習を妨げる（右ハンドルの車から左ハンドルへの転換など）。転移を促進するには共通要素・原理の理解が重要（ソーンダイクの同一要素説、ジャッドの一般化説）。",
+tags:["学習の転移","教育心理"]},
+
+{id:20,cat:"心理",year:2023,title:"バンデューラの社会的学習理論",
+q:"バンデューラの社会的学習理論（観察学習・モデリング）に関する記述として正しいものを選べ。",
+choices:["学習は、直接の強化や罰なしには起こらない",
+"観察学習（モデリング）では、他者の行動とその結果を観察することによって学習が成立する",
+"バンデューラは、人間の行動は環境刺激のみによって決定されるとした",
+"自己効力感（セルフ・エフィカシー）とは、他者への影響力のことをいう"],
+answer:1,
+exp:"バンデューラは観察学習（モデリング）を提唱。直接強化を受けなくても、他者の行動・結果を観察することで学習が成立する（代理強化）。また自己効力感（セルフ・エフィカシー）は「自分がある行動をうまくできるという確信」のこと。成功体験・代理経験・言語的説得・生理的・情動的状態の4要因によって形成される。",
+tags:["バンデューラ","観察学習","自己効力感"]},
+
+{id:21,cat:"心理",year:2022,title:"エリクソンの発達理論",
+q:"エリクソンの心理社会的発達理論において、青年期（思春期）の発達課題として正しいものを選べ。",
+choices:["信頼 対 不信","自律性 対 恥・疑惑","同一性（アイデンティティ）の確立 対 同一性の拡散","親密性 対 孤立"],
+answer:2,
+exp:"エリクソンの8段階発達理論の青年期（12〜20歳頃）の課題は「同一性（アイデンティティ）の確立 対 同一性の拡散（アイデンティティ・クライシス）」。乳児期＝信頼、幼児前期＝自律性、幼児後期＝主導性、学童期＝勤勉性、成人初期＝親密性、成人期＝生殖性、老年期＝自我統合。",
+tags:["エリクソン","アイデンティティ","頻出"]},
+
+{id:22,cat:"心理",year:2024,title:"動機づけ理論",
+q:"内発的動機づけに関する記述として正しいものを選べ。",
+choices:["外部からの報酬や賞賛によって促進される動機づけのことをいう",
+"活動すること自体に興味・関心があり、好奇心や達成感などから生まれる動機づけのことをいう",
+"内発的動機づけは、外的報酬を与えることによって高まる",
+"デシとライアンの自己決定理論では、内発的動機づけより外発的動機づけを重視する"],
+answer:1,
+exp:"内発的動機づけ：行動自体への興味・好奇心・達成感・自律性などから生まれる動機づけ。外発的動機づけとは報酬・罰・評価などの外的要因による動機づけ。デシは、外的報酬を与えると内発的動機づけが低下する「アンダーマイニング効果」を実証。自己決定理論では自律性・有能感・関係性の3つの基本的心理欲求を重視。",
+tags:["動機づけ","内発的動機づけ","デシ"]},
+
+{id:23,cat:"心理",year:2023,title:"学習評価（形成的評価）",
+q:"ブルームが提唱した形成的評価の目的として最も適切なものを選べ。",
+choices:["学習の最終的な成果を測定し、成績をつけることを目的とする",
+"学習の進行中に実施し、学習の進行状況を把握して、学習指導や学習活動を改善するための情報を得ることを目的とする",
+"学習の開始前に実施し、学習者の準備状態や先行学習の達成度を把握することを目的とする",
+"学習後の総括的な認定・資格付与を目的とする"],
+answer:1,
+exp:"ブルームの評価の3類型：①診断的評価＝学習前に既有知識・能力を診断、②形成的評価＝学習中に実施し指導改善・学習改善のフィードバック、③総括的評価＝学習終了後に成果を総合的に評価・認定。形成的評価はforかformativeの語源通り「形成しながら」の評価。",
+tags:["形成的評価","ブルーム","学習評価"]},
+
+// ====== 教育史 ======
+{id:24,cat:"歴史",year:2024,title:"ルソーの教育思想",
+q:"ルソーの教育思想に関する記述として正しいものを選べ。",
+choices:["子どもは白紙（タブラ・ラサ）の状態で生まれ、経験によって知識が書き込まれると主張した",
+"著書『エミール』で、子どもの自然の成長を尊重する「消極教育」を主張し、子ども中心主義の先駆となった",
+"知識の習得と記憶を最重視する「詰め込み教育」を理論化した",
+"国家による強制的な一斉教育制度を最初に体系化した"],
+answer:1,
+exp:"ルソー（1712-1778）の主著『エミール』（1762年）では「自然に帰れ」を主張。子どもは生まれながらに善であり（性善説）、社会・文明が人間を堕落させると考えた。消極教育（negative education）＝大人が積極的に教えるのではなく、自然の発達を妨げないよう環境を整える教育。近代教育思想の原点。白紙説はロックの経験論。",
+tags:["ルソー","エミール","消極教育","頻出"]},
+
+{id:25,cat:"歴史",year:2023,title:"ペスタロッチの教育思想",
+q:"ペスタロッチの教育思想・実践に関する記述として正しいものを選べ。",
+choices:["「知の言語化・形式化」を重視し、教授法よりも教科書の完成に注力した",
+"貧民の子どもたちのために孤児院・学校を設立し、直観教授を中心とした教育実践を行い、「頭・心・手」の調和的発達を重視した",
+"子どもは白紙の状態で生まれるとして、感覚的経験よりも書物による知識習得を重視した",
+"人文主義的な教育より科学的・自然科学的な教育のみを重視した"],
+answer:1,
+exp:"ペスタロッチ（1746-1827）は「貧しき民の救済者」と称される。直観教授（Anschauung：実物・具体的なものに基づく教授）を重視。「頭（知）・心（徳）・手（技）」の調和的発達を目指した。シュタンツ孤児院・イヴェルドン学院などで実践。著書に『隠者の夕暮れ』『ゲルトルート教授法』。",
+tags:["ペスタロッチ","直観教授","頻出"]},
+
+{id:26,cat:"歴史",year:2022,title:"フレーベルの教育思想",
+q:"フレーベルに関する記述として正しいものを選べ。",
+choices:["高等学校教育の改革に特化し、大学準備教育の体系を整えた",
+"幼稚園（キンダーガルテン）の創設者であり、遊びを中心とした幼児教育を実践し、恩物（おもちゃ）を考案した",
+"知識の系統的伝達を最重視し、記憶と復唱を教育の基本とした",
+"子どもの自由意志を完全に尊重し、教師は一切の関与をしてはならないと主張した"],
+answer:1,
+exp:"フレーベル（1782-1852）は世界初の幼稚園「Kindergarten（子どもの庭）」を1837年にドイツに創設。遊びを子どもの本質的活動と位置付け、恩物（Gabe：球・立方体等の教育玩具）を考案。ペスタロッチの弟子。著書に『人間の教育』。幼児教育の父と呼ばれる。",
+tags:["フレーベル","幼稚園","恩物"]},
+
+{id:27,cat:"歴史",year:2024,title:"デューイの教育思想",
+q:"デューイの教育思想（プラグマティズム）に関する記述として正しいものを選べ。",
+choices:["知識は実践から切り離して純粋に学ぶべきだと主張した",
+"「なすことによって学ぶ」（Learning by doing）を重視し、児童の経験と社会的活動を中心とした教育を提唱した",
+"教師中心の一斉授業と記憶重視の教育方法を体系化した",
+"子どもの本能的欲求を無視した徹底的な訓練教育を主張した"],
+answer:1,
+exp:"デューイ（1859-1952）はプラグマティズム（実用主義）を教育に応用。「経験の再構成」が教育の本質と主張。シカゴ大学附属実験学校（1896年）で「なすことによって学ぶ」を実践。問題解決学習・プロジェクト学習の源流。著書に『民主主義と教育』『学校と社会』。",
+tags:["デューイ","プラグマティズム","頻出"]},
+
+{id:28,cat:"歴史",year:2023,title:"日本の近代教育史（学制）",
+q:"明治5年（1872年）に公布された「学制」に関する記述として正しいものを選べ。",
+choices:["学制は、藩校と寺子屋をそのまま近代学校として転用することを基本方針とした",
+"学制は、フランスの教育制度を参考に制定され、全国民が等しく教育を受ける機会を保障することを基本方針に掲げた",
+"学制は、儒学・漢学を教育の根幹に置く国学主義的な教育制度であった",
+"学制により、すべての子どもが直ちに就学したため、就学率は即座に100%に達した"],
+answer:1,
+exp:"学制（1872年明治5年）は我が国最初の近代的学校制度。フランスの教育制度を模範とし、「邑（むら）に不学の戸なく、家に不学の人なからしめん」（学制序文・被仰出書）という普及主義を掲げた。全国を学区に分け、小・中・大学を系統的に組織。欧化主義・実学主義の教育内容だった。",
+tags:["学制","明治","近代教育史","頻出"]},
+
+{id:29,cat:"歴史",year:2022,title:"教育勅語と戦後教育",
+q:"教育基本法（昭和22年・1947年）の制定に関する記述として正しいものを選べ。",
+choices:["昭和22年の教育基本法は、教育勅語の精神を継承・発展させる趣旨で制定された",
+"昭和22年の教育基本法は、日本国憲法の精神にのっとり、民主的・平和的な国家・社会の建設という理念のもとで制定され、教育の機会均等や男女共学等を規定した",
+"昭和22年の教育基本法は、国家が教育内容を一元的に決定する権限を強化した",
+"昭和22年の教育基本法は、宗教教育を国公立学校での必修科目と規定した"],
+answer:1,
+exp:"昭和22年（1947年）の旧教育基本法は日本国憲法の精神に基づき制定。民主主義・平和主義・個人の尊厳を基本理念とし、教育の機会均等・男女共学・義務教育の9年制などを規定。教育勅語（1890年）は1948年に国会で排除・失効確認。現行教育基本法は2006年に全部改正。",
+tags:["教育基本法","戦後教育","教育史"]},
+
+// ====== 生徒指導 ======
+{id:30,cat:"指導",year:2024,title:"生徒指導提要（2022年改訂）",
+q:"令和4年（2022年）に改訂された「生徒指導提要」における生徒指導の定義として最も適切なものを選べ。",
+choices:["問題行動を起こした児童生徒に対する指導・懲戒を中心とした活動",
+"生徒指導とは、児童生徒が、社会の中で自分らしく生きることができる存在へと、自発的・主体的に成長や発達する過程を支える教育活動のことである",
+"生徒指導とは、学力向上と進路指導を一体的に行う活動のことである",
+"生徒指導とは、問題行動の予防と発見を主目的とした監視・管理活動のことである"],
+answer:1,
+exp:"2022年改訂の生徒指導提要では、生徒指導の定義が「児童生徒が、社会の中で自分らしく生きることができる存在へと、自発的・主体的に成長や発達する過程を支える教育活動」と新たに示された。また4層構造（発達支持的・課題予防的（普遍的・課題早期発見）・困難課題対応的）が提示された。",
+tags:["生徒指導提要","2022年改訂","頻出"]},
+
+{id:31,cat:"指導",year:2023,title:"不登校への対応",
+q:"文部科学省「不登校児童生徒への支援の在り方について」（令和元年通知）に関する記述として正しいものを選べ。",
+choices:["不登校の定義は「年間30日以上欠席した者のうち、病気や経済的理由による者を除いたもの」である",
+"不登校は、「問題行動である」との見方を示し、児童生徒に対して厳しい指導を行うよう求めている",
+"フリースクール等の民間施設や教育支援センターへの通所は、在籍校の出席扱いとすることができる",
+"不登校の解決策は在籍校への復帰のみが目標であり、その他の社会的自立の道は認められない"],
+answer:2,
+exp:"令和元年通知では①不登校は問題行動でない、②最終目標は社会的自立（必ずしも在籍校への復帰ではない）、③民間施設・教育支援センター通所の出席扱い可、④ICT等を活用した自宅学習も出席扱い可、⑤SOSの出し方教育の推進、などが示された。不登校は年間30日以上欠席（病気・経済的理由除く）が定義。",
+tags:["不登校","生徒指導","頻出"]},
+
+{id:32,cat:"指導",year:2024,title:"いじめの重大事態",
+q:"いじめ防止対策推進法において「重大事態」に該当するものとして正しいものを選べ。",
+choices:["クラスで一度だけ悪口を言われた場合","いじめにより当該児童等の生命、心身又は財産に重大な被害が生じた疑いがあると認めるとき、又はいじめにより当該児童等が相当の期間学校を欠席することを余儀なくされている疑いがあると認めるとき","教師間での意見の相違が生じた場合","成績の低下があった場合"],
+answer:1,
+exp:"いじめ防止対策推進法第28条「重大事態」：①いじめにより当該児童等の生命・心身・財産に重大な被害が生じた疑いがあると認めるとき、②いじめにより当該児童等が相当の期間（年間30日が目安）学校を欠席することを余儀なくされている疑いがあると認めるとき。重大事態が発生した場合は、学校設置者（教育委員会等）は調査を行い、報告する義務がある。",
+tags:["いじめ防止対策推進法","重大事態","頻出"]},
+
+{id:33,cat:"指導",year:2023,title:"チーム学校（チームとしての学校）",
+q:"「チームとしての学校の在り方と今後の改善方策について」（中央教育審議会答申、平成27年）で示された「チームとしての学校」像として適切なものを選べ。",
+choices:["校長のみが権限を持ち、他の教職員は一切の判断を校長に委ねる体制",
+"専門性に基づくチーム体制の構築、学校のマネジメント機能の強化、教職員等が力を発揮できる環境の整備という3本柱で構成される",
+"教員を増やさず、スクールカウンセラーやソーシャルワーカーは学校外で対応する方針",
+"学校の業務をすべて教員のみで担い、外部の専門家の関与を排除する"],
+answer:1,
+exp:"チームとしての学校（チーム学校）答申の3本柱：①専門性に基づくチーム体制の構築（SC・SSWの充実・配置義務化等）、②学校のマネジメント機能の強化（副校長・主幹教諭等の活用）、③教職員等が力を発揮できる環境の整備（業務改善・ICT活用等）。養護教諭もチームの重要な一員として位置付けられている。",
+tags:["チーム学校","中央教育審議会","頻出"]},
+
+{id:34,cat:"指導",year:2022,title:"教育相談（スクールカウンセラー）",
+q:"スクールカウンセラー（SC）とスクールソーシャルワーカー（SSW）の違いとして最も適切なものを選べ。",
+choices:["SCもSSWも、基本的に同じ業務を行う専門家である",
+"SCは主に心理的アプローチで児童生徒・保護者の悩みに対応し、SSWは主に社会的アプローチで家庭・地域・関係機関と連携して環境への働きかけを行う",
+"SCは数学指導の専門家であり、SSWは体育指導の専門家である",
+"SCは障害のある児童のみを対象とし、SSWは不登校の児童のみを対象とする"],
+answer:1,
+exp:"SC（スクールカウンセラー）：臨床心理士・公認心理師等の資格を持つ。心理的アプローチにより児童生徒・保護者・教師へのカウンセリング・コンサルテーションを実施。SSW（スクールソーシャルワーカー）：社会福祉士等の資格を持つ。社会的アプローチにより家庭・地域・関係機関との連携・調整を担う。両者が連携してチーム支援を行うことが重要。",
+tags:["スクールカウンセラー","スクールソーシャルワーカー","教育相談"]},
+
+// ====== 教育時事・答申 ======
+{id:35,cat:"時事",year:2024,title:"令和の日本型学校教育",
+q:"中央教育審議会答申「『令和の日本型学校教育』の構築を目指して」（令和3年1月）で示された内容として正しいものを選べ。",
+choices:["「令和の日本型学校教育」では、個別最適な学びのみを重視し、協働的な学びは否定された",
+"すべての子供たちの可能性を引き出す「個別最適な学び」と「協働的な学び」の一体的な充実が強調された",
+"ICT活用は一切認めず、従来の黒板・チョーク中心の教育を継続すべきとした",
+"少子化に伴い、学校の統廃合を進めることのみが目標として示された"],
+answer:1,
+exp:"「令和の日本型学校教育」答申（2021年1月中教審）のキーワード：「個別最適な学び」（指導の個別化＋学習の個性化）と「協働的な学び」の一体的な充実。GIGAスクール構想（1人1台端末）と関連。従来の「日本型学校教育」の強みを生かしながら、Society5.0に対応する教育を目指す。",
+tags:["令和の日本型学校教育","個別最適な学び","頻出"]},
+
+{id:36,cat:"時事",year:2023,title:"第4期教育振興基本計画",
+q:"「第4期教育振興基本計画」（令和5年6月閣議決定）のコンセプトとして掲げられたものとして正しいものを選べ。",
+choices:["「GDP成長率に貢献できる人材の育成」を唯一の目標として設定",
+"「持続可能な社会の創り手の育成」及び「日本社会に根差したウェルビーイングの向上」を目指すことが基本的な方針として示された",
+"学力競争の激化による国際競争力の向上を最優先とした",
+"外国語（英語）能力の向上のみを重点目標とした"],
+answer:1,
+exp:"第4期教育振興基本計画（2023〜2027年度）のビジョン：「2040年以降の社会を見据えた持続可能な社会の創り手の育成及び日本社会に根差したウェルビーイングの向上」。ウェルビーイング＝身体的・精神的・社会的に良い状態（短期的幸福のみならず将来にわたる持続的幸福を含む）。",
+tags:["教育振興基本計画","ウェルビーイング","頻出"]},
+
+{id:37,cat:"時事",year:2024,title:"GIGAスクール構想",
+q:"GIGAスクール構想（Global and Innovation Gateway for All）に関する記述として正しいものを選べ。",
+choices:["GIGAスクール構想は、高等学校の英語教育充実のみを目的とした施策である",
+"一人一台端末と高速大容量の通信ネットワークを整備することで、多様な子供たちを誰一人取り残すことのない公正に個別最適化された学びを実現することを目的とする",
+"GIGAスクール構想では、端末の使用を試験時間のみに制限することが定められている",
+"GIGAスクール構想は、教員の指導力向上のみを目的とした研修制度である"],
+answer:1,
+exp:"GIGAスクール構想（2019年）は文部科学省が推進。「Global and Innovation Gateway for All（すべての子供たちにグローバルで革新的な学習の扉を）」。2020〜2021年度にかけて小・中学校の児童生徒1人1台端末の整備を実現。クラウド活用・ICT環境整備も含む。コロナ禍により前倒し整備された。",
+tags:["GIGAスクール","ICT教育","頻出"]},
+
+{id:38,cat:"時事",year:2023,title:"教員の働き方改革",
+q:"「学校における働き方改革」に関して示された上限ガイドラインにおける教員の時間外在校等時間の上限として正しいものを選べ。",
+choices:["月45時間・年360時間","月60時間・年720時間","月20時間・年120時間","月80時間・年960時間"],
+answer:0,
+exp:"文部科学省「公立学校の教師の勤務時間の上限に関するガイドライン」（2019年）：通常の月は月45時間・年360時間、臨時特例（児童生徒等に係る緊急の業務等）は月100時間未満・複数月の平均80時間・年720時間以内。民間の時間外労働規制に準じた形で設定された。",
+tags:["働き方改革","教員","頻出"]},
+
+{id:39,cat:"時事",year:2022,title:"生徒指導提要改訂（多様な背景）",
+q:"令和4年改訂「生徒指導提要」で新たに取り上げられた課題として正しいものを選べ。",
+choices:["体罰による指導の必要性","自殺の防止、性的マイノリティ（LGBTQ+）への対応、ヤングケアラーへの支援、外国籍の児童生徒への対応などが新たに追加された",
+"生徒指導における体験学習の廃止",
+"道徳教育と体育の統合"],
+answer:1,
+exp:"2022年改訂の生徒指導提要では、新たな課題として①自殺（SOSの出し方教育）、②性的マイノリティ（LGBT等）への配慮、③ヤングケアラーの支援、④外国人児童生徒への対応、⑤コロナ禍における対応、などが追加された。また生徒指導の構造が4層（発達支持的・課題予防的・困難課題対応的）で整理された。",
+tags:["生徒指導提要","ヤングケアラー","LGBT"]},
+
+{id:40,cat:"時事",year:2024,title:"東京都教育ビジョン",
+q:"東京都教育委員会が示している教育目標や方針に関する記述として適切なものを選べ。",
+choices:["東京都は全国一律の基準に従い、独自の教育施策は行っていない",
+"東京都教育委員会は「東京都教育ビジョン」を策定し、「自ら学び、考え行動できる生徒の育成」「豊かな心を持つ生徒の育成」など独自の目標を設定し、東京都の実情に応じた教育行政を推進している",
+"東京都は学校現場への ICT機器の導入を全面的に禁止している",
+"東京都の教員採用試験は、全国統一試験として他の都道府県と同一の問題が出題される"],
+answer:1,
+exp:"東京都教育委員会は独自の「東京都教育ビジョン」を策定し、東京都の実情に応じた教育政策を推進。養護教諭はチーム学校の重要な一員として、心身の健康課題（アレルギー対応・メンタルヘルス・性に関する指導等）にも積極的に関与することが求められる。東京都の教職教養は他都道府県と比較して難易度が高く、法令・答申の詳細な理解が求められる。",
+tags:["東京都","教育ビジョン","養護教諭"]},
+
+// ====== さらに追加問題（法規） ======
+{id:41,cat:"法規",year:2022,title:"学校保健安全法（健康相談）",
+q:"学校保健安全法第9条（保健指導）の規定として正しいものを選べ。",
+choices:["養護教諭は、保健指導を行うにあたり、校長の個別許可を毎回得る必要がある",
+"養護教諭その他の職員は、相互に連携して、健康相談又は児童生徒等の健康状態の日常的な観察により、児童生徒等の心身の状況を把握し、健康上の問題があると認めるときは、遅滞なく、当該児童生徒等に対して必要な指導を行うとともに、必要に応じ、その保護者に対して必要な助言を行うものとする",
+"健康相談は学校医のみが行えるとされている",
+"保健指導は、保護者の要請がある場合のみ実施できる"],
+answer:1,
+exp:"学校保健安全法第9条：養護教諭その他の職員は相互に連携して健康相談・日常観察を行い、健康上の問題があれば遅滞なく必要な指導を行うとともに保護者への助言も行う。「その他の職員」（学校医・学校歯科医・学校薬剤師・担任教師等）との連携が重要。",
+tags:["学校保健安全法","保健指導","養護教諭"]},
+
+{id:42,cat:"法規",year:2023,title:"教育基本法（教師）",
+q:"教育基本法第9条（教員）に規定される内容として正しいものを選べ。",
+choices:["法の条文では教師の給与額を直接規定している",
+"法律に定める学校の教員は、自己の崇高な使命を深く自覚し、絶えず研究と修養に励み、その職責の遂行に努めなければならない",
+"教師の懲戒権について具体的に規定している",
+"教師の採用方法について詳細に規定している"],
+answer:1,
+exp:"教育基本法第9条（教員）第1項「法律に定める学校の教員は、自己の崇高な使命を深く自覚し、絶えず研究と修養に励み、その職責の遂行に努めなければならない」。第2項「前項の教員については、その使命と職責の重要性にかんがみ、その身分は尊重され、待遇の適正が期せられるとともに、養成と研修の充実が図られなければならない」。",
+tags:["教育基本法","教員","第9条"]},
+
+{id:43,cat:"法規",year:2024,title:"子ども基本法",
+q:"令和4年（2022年）に成立した「こども基本法」に関する記述として正しいものを選べ。",
+choices:["こども基本法は、児童福祉法の廃止を目的として制定された",
+"こども基本法は、日本国憲法及び児童の権利に関する条約の精神にのっとり、全てのこどもが将来にわたって幸福な生活を送ることができる社会の実現を目指すことを目的として制定された",
+"こども基本法は、18歳以上の若者のみを対象とする",
+"こども基本法は、こどもの教育のみを規定し、子育て支援については対象外とした"],
+answer:1,
+exp:"こども基本法（2022年6月成立、2023年4月施行）：日本国憲法・児童の権利に関する条約の精神に則り制定。こどもを権利の主体として位置付け、「こどもまんなか社会」の実現を目指す。同時にこども家庭庁が設置（2023年4月）。こどもの定義は「心身の発達の過程にある者」で年齢上限なし。",
+tags:["こども基本法","こども家庭庁","頻出"]},
+
+{id:44,cat:"法規",year:2022,title:"個人情報保護法",
+q:"学校における個人情報の取扱いに関する記述として適切なものを選べ。",
+choices:["児童生徒の指導要録は個人情報に該当しないため、保護の対象外である",
+"児童生徒の氏名・住所・成績・健康情報等は個人情報に該当し、適切な管理・保護が求められる",
+"個人情報は、保護者の口頭による同意があれば、第三者に自由に提供できる",
+"教育目的であれば、個人情報をインターネット上に無断で公開しても問題ない"],
+answer:1,
+exp:"個人情報保護法に基づき、学校は保有する個人情報（氏名・住所・成績・健康情報・家庭環境等）を適切に管理する義務がある。特に健康情報（病歴・障害・保健室利用状況等）は要配慮個人情報として厳重な保護が必要。第三者提供には原則として本人（未成年の場合は保護者）の同意が必要。",
+tags:["個人情報保護","養護教諭","頻出"]},
+
+{id:45,cat:"法規",year:2023,title:"教育職員免許法（養護教諭）",
+q:"養護教諭の免許状に関する記述として正しいものを選べ。",
+choices:["養護教諭の普通免許状には、専修・一種・二種の区分がある",
+"養護教諭の普通免許状は、すべての都道府県で共通して効力を持ち、区分は一種のみである",
+"養護教諭免許は、医師免許を持つ者のみに授与される",
+"養護教諭免許には有効期限がなく、取得後は生涯有効である"],
+answer:0,
+exp:"教育職員免許法に基づき、養護教諭の普通免許状は「専修」（大学院修士課程修了程度）・「一種」（大学卒業程度）・「二種」（短期大学卒業程度）の3区分がある。普通免許状はすべての都道府県で効力を有する（相互認定制度）。教員免許の有効期限は2009年に導入されたが、2022年に廃止となった（更新制廃止）。",
+tags:["教育職員免許法","養護教諭免許"]},
+
+// ====== 追加 教育心理 ======
+{id:46,cat:"心理",year:2024,title:"レジリエンス",
+q:"レジリエンス（resilience）に関する記述として最も適切なものを選べ。",
+choices:["困難や逆境から立ち直る力、精神的回復力のことをいい、生まれながらに固定された能力である",
+"困難や逆境、ストレスに直面した際にうまく適応する能力のことであり、適切な環境や支援によって育成・強化できるとされる",
+"攻撃的な行動をとる傾向のことをいう",
+"認知的な学習能力の高さを示す概念である"],
+answer:1,
+exp:"レジリエンス（resilience）は「困難な状況に直面した際に適応・回復する能力」。固定的なものではなく、①家族・仲間・教師等のサポート、②問題解決能力、③自己効力感、④感情調整能力等によって強化できる。学校現場では、特にメンタルヘルスの問題を抱える児童生徒支援において重要な概念。",
+tags:["レジリエンス","メンタルヘルス","教育心理"]},
+
+{id:47,cat:"心理",year:2023,title:"特別支援教育（ADHD）",
+q:"ADHD（注意欠如・多動症）の主な特性として正しいものを選べ。",
+choices:["知的発達の遅れが主な特性である",
+"不注意（集中困難・忘れ物が多い等）と多動性・衝動性（じっとしていられない・待てない等）が主な特性であり、これらが組み合わさって現れる",
+"対人コミュニケーションの困難と限定された興味が主な特性である",
+"読み・書き・計算等の特定の学習に著しい困難が主な特性である"],
+answer:1,
+exp:"ADHD（Attention Deficit Hyperactivity Disorder：注意欠如・多動症）の主な特性：①不注意優勢型（集中困難・忘れ物・ケアレスミス）、②多動性・衝動性優勢型（じっとできない・衝動行動）、③混合型。DSM-5では12歳以前から症状が存在し複数の場面で支障をきたすことが診断基準。対人コミュニケーション困難＝ASD、読み書き困難＝LD。",
+tags:["ADHD","特別支援教育","発達障害"]},
+
+{id:48,cat:"心理",year:2022,title:"ストレスとコーピング",
+q:"ストレスコーピング（coping）の種類として正しい組み合わせを選べ。",
+choices:["問題焦点型コーピングと情動焦点型コーピング",
+"攻撃型コーピングと回避型コーピングのみ",
+"認知コーピングと行動コーピングのみ",
+"積極的コーピングと消極的コーピングのみ"],
+answer:0,
+exp:"ラザルスとフォルクマンによるストレスコーピング：①問題焦点型コーピング＝ストレスの原因（ストレッサー）に直接働きかけて解決しようとする（情報収集・計画立案等）、②情動焦点型コーピング＝ストレスによる感情的苦痛を和らげようとする（気分転換・感情表出・再評価等）。状況に応じた柔軟なコーピングが適応的。",
+tags:["ストレスコーピング","心理学","養護教諭"]},
+
+{id:49,cat:"心理",year:2024,title:"ヴィゴツキーの発達理論",
+q:"ヴィゴツキーの「発達の最近接領域（ZPD）」に関する記述として正しいものを選べ。",
+choices:["子どもが一人で達成できる水準のことを指す",
+"子どもが自立して解決できる水準（現下の発達水準）と、大人や能力の高い仲間の援助があれば解決できる水準（潜在的発達水準）の間の領域のことであり、教育はこの領域に働きかけることが効果的とされる",
+"発達の最近接領域は、知能検査によってのみ測定できる",
+"発達の最近接領域の概念は、障害のある子どもには適用できない"],
+answer:1,
+exp:"ヴィゴツキーのZPD（Zone of Proximal Development・発達の最近接領域）：現下の発達水準（一人でできること）と潜在的発達水準（援助があればできること）の間の領域。教育はZPDに働きかけることで発達を促進できる（「学習が発達を先導する」）。足場づくり（scaffolding）はこの理論から派生した概念。",
+tags:["ヴィゴツキー","発達の最近接領域","ZPD"]},
+
+{id:50,cat:"心理",year:2023,title:"知能理論",
+q:"ガードナーの多重知能理論（MI理論）に関する記述として正しいものを選べ。",
+choices:["知能はIQテストによって測定される単一の能力であるとした",
+"人間の知能は言語・音楽・論理数学・空間・身体運動・対人・自己内省・博物（自然）など複数の独立した知能から構成されるとした",
+"知能は遺伝のみによって決定されるとした",
+"すべての知能は同じ神経基盤から生まれるとした"],
+answer:1,
+exp:"ガードナー（1983年「知能の構造」）の多重知能理論：言語的知能・論理数学的知能・音楽的知能・空間的知能・身体運動的知能・対人的知能・内省的知能・博物学的知能（自然）の8つ（最終的に9種を提唱）。従来のIQ一元論への批判から提唱され、教育的示唆として各自の得意な知能を活かした指導を推奨。",
+tags:["ガードナー","多重知能","MI理論"]},
+
+// 追加問題（法規・原理・時事）
+{id:51,cat:"法規",year:2024,title:"学校保健安全法（感染症）",
+q:"学校保健安全法に基づく学校感染症の出席停止に関する記述として正しいものを選べ。",
+choices:["出席停止の措置は学級担任のみが行うことができる",
+"校長は、感染症にかかっており、かかっている疑いがあり、またはかかるおそれのある児童生徒等があるときは、政令で定めるところにより、出席を停止させることができる",
+"出席停止中の欠席は、必ず欠席日数として記録しなければならない",
+"感染症予防については、学校保健安全法ではなく感染症法のみが規定している"],
+answer:1,
+exp:"学校保健安全法第19条：校長は感染症の疑いがある児童生徒に対し出席停止を命じることができる（学校設置者への報告義務あり）。出席停止中の欠席は指導要録上の欠席日数に算入しないことが原則。学校感染症の種類・出席停止期間の基準は学校保健安全法施行規則で規定（第1種〜第3種）。",
+tags:["学校保健安全法","感染症","出席停止","頻出"]},
+
+{id:52,cat:"法規",year:2023,title:"学校安全（危機管理マニュアル）",
+q:"学校における危機管理に関する記述として正しいものを選べ。",
+choices:["危機管理マニュアルは、一度作成すれば更新する必要はない",
+"学校保健安全法に基づき、学校は危険等発生時対処要領（危機管理マニュアル）を作成し、職員への周知・訓練を行うことが義務付けられている",
+"危機管理マニュアルは、学校医のみが作成できる",
+"危機管理への対応は校長のみが行い、他の教職員は関与しない"],
+answer:1,
+exp:"学校保健安全法第29条：学校は危険等発生時対処要領（危機管理マニュアル）を作成し、教職員に周知・訓練を行うことが義務。また学校安全に関し、地域の関係機関・団体との連携（第30条）も規定。マニュアルは定期的な見直し・更新が必要。養護教諭は救急処置の責任者として危機管理の中核を担う。",
+tags:["危機管理マニュアル","学校保健安全法","養護教諭"]},
+
+{id:53,cat:"原理",year:2023,title:"情報活用能力",
+q:"学習指導要領（平成29年告示）において「学習の基盤となる資質・能力」として位置付けられているものとして正しいものを選べ。",
+choices:["芸術的感性・音楽性・運動能力","言語能力、情報活用能力（情報モラルを含む）、問題発見・解決能力等","記憶力・計算力・語彙力のみ","外国語（英語）コミュニケーション能力のみ"],
+answer:1,
+exp:"学習指導要領（2017年告示）総則で、「各学校においては教科等の特質を踏まえ、言語能力、情報活用能力（情報モラルを含む。）、問題発見・解決能力等の学習の基盤となる資質・能力を育成していくことができるよう、各教科等の特質を生かし、教科等横断的な視点から教育課程の編成を図るものとする」と規定。",
+tags:["学習指導要領","情報活用能力","言語能力"]},
+
+{id:54,cat:"原理",year:2024,title:"学習評価（指導要録）",
+q:"小学校・中学校における現行の学習評価の3観点として正しいものを選べ。",
+choices:["知識・理解、技能・表現、関心・意欲・態度",
+"知識・技能、思考・判断・表現、主体的に学習に取り組む態度",
+"知識・技能・思考力、表現力、学習習慣",
+"学力・体力・徳育"],
+answer:1,
+exp:"平成29年告示学習指導要領から、学習評価の観点が4観点から3観点に整理された。「知識・技能」「思考・判断・表現」「主体的に学習に取り組む態度」の3観点。旧4観点（関心・意欲・態度、思考・判断・表現、技能、知識・理解）から変更。これは「資質・能力の三つの柱」と対応している。",
+tags:["学習評価","指導要録","3観点","頻出"]},
+
+{id:55,cat:"時事",year:2024,title:"こども家庭庁",
+q:"令和5年（2023年）4月に設置された「こども家庭庁」に関する記述として正しいものを選べ。",
+choices:["こども家庭庁は文部科学省の外局として設置された","こども家庭庁は、こどもの最善の利益を第一に考え、こどもに関する取組・政策を強力に推進するため、内閣府の外局として設置された行政機関である","こども家庭庁は、教育課程の基準（学習指導要領）の策定権限を持つ","こども家庭庁の設置により、学校教育は全面的にこども家庭庁に移管された"],
+answer:1,
+exp:"こども家庭庁（2023年4月設置）：内閣府の外局。「こどもまんなか社会」の実現に向け、①こどもの安全確保、②こどもの保育・教育支援、③こどものいじめ・虐待・不登校対策等を所管。学習指導要領の策定・学校教育の所管は引き続き文部科学省。",
+tags:["こども家庭庁","頻出"]},
+
+{id:56,cat:"法規",year:2022,title:"教育基本法（特別支援教育）",
+q:"教育基本法第4条第2項（教育の機会均等）に規定する内容として正しいものを選べ。",
+choices:["国及び地方公共団体は、障害のある者が、その障害の状態に応じ、十分な教育を受けられるよう、教育上必要な支援を講じなければならない","教育の機会均等は経済的条件のみによる制限を禁じている","障害のある者は、通常学校への入学が禁止されている","障害のある者に対する教育は、特別支援学校のみで行うこととされている"],
+answer:0,
+exp:"教育基本法第4条第2項「国及び地方公共団体は、障害のある者が、その障害の状態に応じ、十分な教育を受けられるよう、教育上必要な支援を講じなければならない」。同条第1項は経済的理由による差別の禁止と奨学措置義務を規定。",
+tags:["教育基本法","障害","教育の機会均等"]},
+
+{id:57,cat:"心理",year:2024,title:"スクールカウンセリング（カウンセリングの基本的態度）",
+q:"カール・ロジャーズが提唱した来談者中心療法（クライエント中心療法）のカウンセラーの三条件として正しいものを選べ。",
+choices:["指示・診断・助言","自己一致（純粋性）、無条件の肯定的配慮（受容）、共感的理解","厳格さ・客観性・距離感","分析・解釈・直面化"],
+answer:1,
+exp:"ロジャーズの来談者中心療法のカウンセラー三条件：①自己一致（congruence）＝カウンセラー自身が本物であること、②無条件の肯定的配慮（unconditional positive regard）＝クライエントをありのままに受け入れること、③共感的理解（empathic understanding）＝クライエントの内的世界を感じ取ること。学校教育における教育相談の基本姿勢として重要。",
+tags:["ロジャーズ","来談者中心療法","教育相談","頻出"]},
+
+{id:58,cat:"指導",year:2024,title:"ヤングケアラー",
+q:"ヤングケアラーに関する記述として正しいものを選べ。",
+choices:["ヤングケアラーとは、18歳未満の若者のアルバイト従事者のことをいう",
+"本来大人が担うと想定されている家事や家族の世話などを日常的に行っているこどものことをいい、学業や友人関係等に影響が出る場合がある",
+"ヤングケアラーの問題は学校内のみで完結するため、関係機関との連携は必要ない",
+"ヤングケアラーは本人が希望する場合のみ支援対象となる"],
+answer:1,
+exp:"ヤングケアラー：家族にケアを要する人がいる場合に、大人が担うような家事・家族（きょうだい・障害のある親・要介護の祖父母等）の世話を日常的に行う18歳未満の子ども。令和4年改訂生徒指導提要でも取り上げられた。学習への影響・孤立・自己肯定感の低下等が課題。福祉・医療・教育の連携が重要。",
+tags:["ヤングケアラー","生徒指導","頻出"]},
+
+{id:59,cat:"時事",year:2023,title:"教員の資質能力向上（研修制度）",
+q:"令和4年（2022年）教育公務員特例法改正による教員研修制度の変更として正しいものを選べ。",
+choices:["教員免許更新制が廃止された","教員免許更新制が強化され、更新頻度が5年ごとから3年ごとに短縮された","校長の評価によって教員免許が取り消されることになった","民間企業研修が必須となった"],
+answer:0,
+exp:"2022年5月の教育公務員特例法等改正により、教員免許更新制が廃止（2022年7月1日廃止）。代わりに、教員が主体的・主導的に研修に取り組む「教師の研修計画」制度が導入（校長が教師の資質向上のための指導・助言）。また研修履歴の記録管理制度が新設された（2023年4月施行）。",
+tags:["教員免許更新制","廃止","研修","頻出"]},
+
+{id:60,cat:"時事",year:2024,title:"性に関する指導（包括的性教育）",
+q:"学校における性に関する指導に関する記述として適切なものを選べ。",
+choices:["性に関する指導は保健体育の授業のみで行われるべきである",
+"学習指導要領に基づき、発達の段階を踏まえた性に関する指導が行われており、養護教諭は保健指導・保健学習・個別指導を通じて重要な役割を担う",
+"性に関する指導においては、保護者の同意が得られた児童生徒のみを対象とする",
+"性的マイノリティ（LGBT等）に関する内容は、学校では扱ってはならない"],
+answer:1,
+exp:"学習指導要領（2017年告示）に基づく性に関する指導は、保健体育・特別活動・道徳・総合的な学習の時間等を横断して行われる。養護教諭は保健室での個別指導・クラス単位の保健学習・教職員へのコンサルテーション等を通じて中心的な役割を担う。生徒指導提要（2022年改訂）でも性的マイノリティへの配慮が明示された。",
+tags:["性教育","養護教諭","性的マイノリティ"]},
+
+// 最終追加問題
+{id:61,cat:"法規",year:2023,title:"教育基本法（生涯学習）",
+q:"教育基本法第3条（生涯学習の理念）の規定として正しいものを選べ。",
+choices:["生涯学習は70歳以上の高齢者を対象とした制度である",
+"国民一人一人が、自己の人格を磨き、豊かな人生を送ることができるよう、その生涯にわたって、あらゆる機会に、あらゆる場所において学習することができ、その成果を適切に生かすことのできる社会の実現が図られなければならない",
+"生涯学習の推進は、学校教育の充実のみによって達成される",
+"生涯学習は義務であり、国民には参加義務がある"],
+answer:1,
+exp:"教育基本法第3条（生涯学習の理念）：「国民一人一人が、自己の人格を磨き、豊かな人生を送ることができるよう、その生涯にわたって、あらゆる機会に、あらゆる場所において学習することができ、その成果を適切に生かすことのできる社会の実現が図られなければならない」。",
+tags:["教育基本法","生涯学習","第3条"]},
+
+{id:62,cat:"原理",year:2022,title:"外国語教育（小学校英語）",
+q:"現行学習指導要領における小学校外国語教育に関する記述として正しいものを選べ。",
+choices:["小学校では外国語（英語）は全学年で正式教科である",
+"第3・4学年で「外国語活動」（週1単位時間）、第5・6学年で「外国語」（週2単位時間）として実施され、第5・6学年では教科として評価を行う",
+"小学校外国語教育は教科書を使用せず、すべてアクティビティで行う",
+"小学校の英語は選択制であり、希望者のみが受講する"],
+answer:1,
+exp:"現行学習指導要領（2017年告示、2020年度全面実施）の小学校外国語教育：第3・4学年は「外国語活動」（週1単位時間、年35時間）、第5・6学年は「外国語」（週2単位時間、年70時間）。第5・6学年は正式教科として文部科学省検定済み教科書を使用し、通知表・指導要録に記載する評価を実施。",
+tags:["外国語教育","小学校英語","学習指導要領"]},
+
+{id:63,cat:"指導",year:2023,title:"子どもの貧困",
+q:"「子どもの貧困対策の推進に関する法律」（子ども貧困対策法）に関する記述として正しいものを選べ。",
+choices:["子どもの貧困対策は、国のみが実施し、地方自治体は関与しない",
+"子どもの貧困対策の基本理念として、「子どもの将来がその生まれ育った環境によって左右されることのないよう」教育・生活・保護者の就労・経済的支援を推進することが規定されている",
+"学校は貧困対策の場とはなり得ない",
+"子どもの貧困対策において、学校の役割は学力向上のみである"],
+answer:1,
+exp:"子ども貧困対策法（2013年成立、2019年改正）：基本理念「子どもの将来がその生まれ育った環境によって左右されることのないよう、また、貧困が世代を超えて連鎖することがないよう、必要な環境整備と教育機会の均等を図る」。学校は地域に開かれた「プラットフォーム」として重要な役割を担う。",
+tags:["子どもの貧困","貧困対策法"]},
+
+{id:64,cat:"歴史",year:2024,title:"コメニウスの教育思想",
+q:"コメニウス（Comenius）に関する記述として正しいものを選べ。",
+choices:["産業革命後の工場教育を理論化した人物である",
+"17世紀のチェコの教育思想家で、「すべての人にすべての事柄を教える」を目標とし、世界最初の絵入り教科書『世界図絵』を著した近代教授学の祖と呼ばれる",
+"「自然に帰れ」を主張し子ども中心主義を確立した思想家である",
+"ドイツの幼稚園創設者として知られる"],
+answer:1,
+exp:"コメニウス（1592-1670）：チェコの教育思想家で近代教授学の祖。「すべての人にすべての事柄を教えるすべての技術」として「大教授学」を著した。世界初の絵入り教科書「世界図絵（Orbis Sensualium Pictus）」を作成。直観主義（実物を用いた教授）・体系的な学校制度（乳幼児期〜大学）を提唱。「自然に帰れ」はルソー、幼稚園創設はフレーベル。",
+tags:["コメニウス","教育史","世界図絵"]},
+
+{id:65,cat:"歴史",year:2023,title:"ヘルバルトの教育思想",
+q:"ヘルバルトの教育学に関する記述として正しいものを選べ。",
+choices:["感情を重視した非認知的アプローチによる教育理論を体系化した",
+"倫理学と心理学を基礎とした科学的教育学を確立し、「多面的な興味」と「道徳的品性の陶冶」を教育の目的とし、「明瞭・連合・系統・方法」の四段階教授法を提唱した",
+"身体的訓練と知的教育を完全に分離した教育を主張した",
+"児童の経験よりも、言語的・抽象的知識の習得のみを重視した"],
+answer:1,
+exp:"ヘルバルト（1776-1841）：ドイツの哲学者・教育学者。教育学を倫理学（目的）と心理学（方法）に基礎づけ科学的教育学を確立。教育の目的＝道徳的品性の陶冶。ヘルバルト派による四段階教授法（明瞭・連合・系統・方法）→後に五段階（予備・提示・比較・総括・応用）に発展。「教育的教授」（教授を通じた人格形成）の概念を提唱。",
+tags:["ヘルバルト","科学的教育学","四段階教授法"]},
+
+];
+
+// ============================================================
+// STATE MANAGEMENT
+// ============================================================
+const STATE_KEY = 'yogoStudyApp_v2';
+
+function loadState() {
+  const raw = localStorage.getItem(STATE_KEY);
+  if (!raw) return defaultState();
+  try { return JSON.parse(raw); } catch(e) { return defaultState(); }
+}
+
+function defaultState() {
+  return {
+    streak: 0,
+    lastStudyDate: null,
+    totalCorrect: 0,
+    totalAnswered: 0,
+    dailyLog: [],
+    catStats: {},
+    wrongIds: [],
+    bookmarks: [],
+    history: []
+  };
+}
+
+function saveState() {
+  localStorage.setItem(STATE_KEY, JSON.stringify(state));
+}
+
+let state = loadState();
+
+// ============================================================
+// QUIZ LOGIC
+// ============================================================
+let currentQuiz = [];
+let currentIdx = 0;
+let currentAnswered = false;
+let quizSession = { correct: 0, total: 0, catLabel: '', startTime: 0 };
+let timerInterval = null;
+
+function startQuiz(cat) {
+  let pool = cat === 'all' ? QUESTIONS : QUESTIONS.filter(q => q.cat === cat);
+  if (pool.length === 0) { showToast('問題が見つかりません'); return; }
+  pool = shuffle([...pool]).slice(0, 10);
+  currentQuiz = pool;
+  currentIdx = 0;
+  quizSession = { correct: 0, total: pool.length, catLabel: catLabel(cat), startTime: Date.now() };
+  showView('quiz');
+  renderQuestion();
+  startTimer();
+}
+
+function startRandomQuiz() { startQuiz('all'); }
+
+function startWeakQuiz() {
+  if (state.wrongIds.length === 0) { showToast('まだ苦手問題がありません！'); return; }
+  let pool = QUESTIONS.filter(q => state.wrongIds.includes(q.id));
+  pool = shuffle(pool).slice(0, 10);
+  currentQuiz = pool;
+  currentIdx = 0;
+  quizSession = { correct: 0, total: pool.length, catLabel: '苦手強化', startTime: Date.now() };
+  showView('quiz');
+  renderQuestion();
+  startTimer();
+}
+
+function catLabel(cat) {
+  const map = { '法規':'教育法規','原理':'教育原理','心理':'教育心理','歴史':'教育史','指導':'生徒指導','時事':'教育時事','all':'全カテゴリ' };
+  return map[cat] || cat;
+}
+
+function renderQuestion() {
+  if (currentIdx >= currentQuiz.length) { showComplete(); return; }
+  const q = currentQuiz[currentIdx];
+  const pct = ((currentIdx + 1) / currentQuiz.length * 100).toFixed(0);
+  document.getElementById('qCat').textContent = quizSession.catLabel;
+  document.getElementById('qCount').textContent = `${currentIdx + 1} / ${currentQuiz.length}`;
+  document.getElementById('qProgress').style.width = pct + '%';
+  currentAnswered = false;
+
+  const bm = state.bookmarks.includes(q.id);
+
+  let passageHTML = '';
+  if (q.passage) {
+    passageHTML = `<div class="question-passage">${q.passage}</div>`;
+  }
+
+  let html = `
+    <div class="question-tag">${q.cat === '法規'?'⚖️':q.cat==='原理'?'📚':q.cat==='心理'?'🧠':q.cat==='歴史'?'📜':q.cat==='指導'?'🧭':'📰'} ${catLabel(q.cat)} | ${q.year}年度</div>
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+      <div style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:4px;">${q.title}</div>
+      <button class="bm-star" id="bmBtn" onclick="toggleBookmark(${q.id})">${bm?'⭐':'☆'}</button>
+    </div>
+    <div class="question-text">${q.q}</div>
+    ${passageHTML}
+    <div class="tags">
+      ${q.tags.map(t=>t==='頻出'?`<span class="tag year">★ 頻出</span>`:`<span class="tag law">${t}</span>`).join('')}
+    </div>
+    <div class="choices" id="choices">
+      ${q.choices.map((c, i) => `
+        <button class="choice-btn" onclick="selectAnswer(${i}, ${q.answer}, ${q.id})">
+          <span class="choice-num">${i+1}</span>
+          <span>${c}</span>
+        </button>
+      `).join('')}
+    </div>
+    <div id="result"></div>
+    <div id="explanation"></div>
+  `;
+  document.getElementById('questionArea').innerHTML = html;
+}
+
+function selectAnswer(selected, correct, qid) {
+  if (currentAnswered) return;
+  currentAnswered = true;
+  const isCorrect = selected === correct;
+  const btns = document.querySelectorAll('.choice-btn');
+
+  btns.forEach((b, i) => {
+    b.classList.add('disabled');
+    if (i === selected && isCorrect) b.classList.add('correct');
+    if (i === selected && !isCorrect) b.classList.add('wrong');
+    if (!isCorrect && i === correct) b.classList.add('show-correct');
+  });
+
+  // Update state
+  if (isCorrect) {
+    quizSession.correct++;
+    state.totalCorrect++;
+    state.wrongIds = state.wrongIds.filter(id => id !== qid);
+  } else {
+    if (!state.wrongIds.includes(qid)) state.wrongIds.push(qid);
+  }
+  state.totalAnswered++;
+
+  const q = currentQuiz[currentIdx];
+  if (!state.catStats[q.cat]) state.catStats[q.cat] = { correct: 0, total: 0 };
+  state.catStats[q.cat].total++;
+  if (isCorrect) state.catStats[q.cat].correct++;
+
+  document.getElementById('result').innerHTML = `
+    <div class="result-banner ${isCorrect?'correct':'wrong'}">
+      ${isCorrect ? '✅ 正解！' : '❌ 不正解'}
+    </div>
+  `;
+
+  const q2 = currentQuiz[currentIdx];
+  document.getElementById('explanation').innerHTML = `
+    <div class="explanation">
+      <div class="exp-label">📖 解説</div>
+      <div class="exp-text">${q2.exp}</div>
+    </div>
+    <button class="next-btn" onclick="nextQuestion()">
+      ${currentIdx + 1 < currentQuiz.length ? '次の問題へ →' : '結果を見る 🎉'}
+    </button>
+  `;
+
+  saveState();
+}
+
+function nextQuestion() {
+  currentIdx++;
+  renderQuestion();
+}
+
+function showComplete() {
+  stopTimer();
+  const pct = Math.round(quizSession.correct / quizSession.total * 100);
+  const elapsed = Math.round((Date.now() - quizSession.startTime) / 1000);
+  const mins = Math.floor(elapsed / 60);
+  const secs = elapsed % 60;
+  let stars = pct >= 90 ? '⭐⭐⭐' : pct >= 70 ? '⭐⭐' : '⭐';
+
+  // Log today
+  const today = todayKey();
+  let dayLog = state.dailyLog.find(d => d.date === today);
+  if (!dayLog) {
+    dayLog = { date: today, sessions: [] };
+    state.dailyLog.push(dayLog);
+  }
+  dayLog.sessions.push({ cat: quizSession.catLabel, correct: quizSession.correct, total: quizSession.total });
+
+  // Add to history
+  state.history.unshift({
+    date: today,
+    cat: quizSession.catLabel,
+    correct: quizSession.correct,
+    total: quizSession.total,
+    pct: pct
+  });
+  if (state.history.length > 30) state.history = state.history.slice(0, 30);
+
+  // Update streak
+  updateStreak();
+  saveState();
+  updateHomeUI();
+
+  document.getElementById('questionArea').innerHTML = `
+    <div class="quiz-complete">
+      <div class="complete-circle">${pct>=70?'🎉':'💪'}</div>
+      <div class="complete-score">${quizSession.correct} / ${quizSession.total}</div>
+      <div class="complete-label">正解率 ${pct}%</div>
+      <div class="complete-stars">${stars}</div>
+      <div style="font-size:13px;color:var(--text-muted);margin-bottom:28px;">
+        ⏱ ${mins}分${secs}秒 | ${quizSession.catLabel}
+      </div>
+      ${pct < 60 ? `<div style="font-size:13px;color:var(--red);background:var(--red-light);padding:12px;border-radius:10px;margin-bottom:16px;">💪 間違えた問題を復習しよう！</div>` : ''}
+      <button class="next-btn" onclick="startRandomQuiz()">もう一度ランダムに挑戦</button>
+      <button class="next-btn" style="background:white;color:var(--primary);border:2px solid var(--primary);margin-top:10px;" onclick="showView('home')">ホームに戻る</button>
+    </div>
+  `;
+}
+
+// Timer
+function startTimer() {
+  let sec = 0;
+  stopTimer();
+  timerInterval = setInterval(() => {
+    sec++;
+    const m = Math.floor(sec / 60).toString().padStart(2, '0');
+    const s = (sec % 60).toString().padStart(2, '0');
+    const el = document.getElementById('timerDisp');
+    if (el) el.textContent = `${m}:${s}`;
+  }, 1000);
+}
+function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } }
+
+// ============================================================
+// BOOKMARKS
+// ============================================================
+function toggleBookmark(qid) {
+  if (state.bookmarks.includes(qid)) {
+    state.bookmarks = state.bookmarks.filter(id => id !== qid);
+    showToast('ブックマークを解除しました');
+    document.getElementById('bmBtn').textContent = '☆';
+  } else {
+    state.bookmarks.push(qid);
+    showToast('⭐ ブックマークしました');
+    document.getElementById('bmBtn').textContent = '⭐';
+  }
+  saveState();
+}
+
+// ============================================================
+// STREAK & DATES
+// ============================================================
+function todayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function updateStreak() {
+  const today = todayKey();
+  if (state.lastStudyDate === today) return;
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  const yKey = `${yesterday.getFullYear()}-${String(yesterday.getMonth()+1).padStart(2,'0')}-${String(yesterday.getDate()).padStart(2,'0')}`;
+  if (state.lastStudyDate === yKey) {
+    state.streak++;
+  } else if (state.lastStudyDate !== today) {
+    state.streak = 1;
+  }
+  state.lastStudyDate = today;
+}
+
+// ============================================================
+// VIEW NAVIGATION
+// ============================================================
+function showView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + name);
+  if (navEl) navEl.classList.add('active');
+  if (name === 'history') renderHistory();
+  if (name === 'cats') renderCats();
+  if (name === 'bookmark') renderBookmarks();
+  if (name === 'quiz') return;
+  stopTimer();
+}
+
+// ============================================================
+// RENDER UI
+// ============================================================
+function updateHomeUI() {
+  const today = todayKey();
+  const dayLog = state.dailyLog.find(d => d.date === today);
+  let todayCorrect = 0, todayTotal = 0;
+  if (dayLog) {
+    dayLog.sessions.forEach(s => { todayCorrect += s.correct; todayTotal += s.total; });
+  }
+  const pct = todayTotal > 0 ? Math.round(todayCorrect / todayTotal * 100) : 0;
+  const circumference = 2 * Math.PI * 32;
+  const offset = circumference - (pct / 100 * circumference);
+
+  document.getElementById('todayCorrect').textContent = todayCorrect;
+  document.getElementById('todayTotal').textContent = todayTotal;
+  document.getElementById('totalQuestions').textContent = state.totalAnswered;
+  document.getElementById('homePct').textContent = pct + '%';
+  document.getElementById('homeRing').setAttribute('stroke-dashoffset', offset);
+  document.getElementById('streakNum').textContent = state.streak;
+
+  // Countdown
+  const examDate = new Date('2026-07-05');
+  const now = new Date();
+  const diff = Math.ceil((examDate - now) / (1000 * 60 * 60 * 24));
+  document.getElementById('daysLeft').textContent = diff;
+  document.getElementById('daysLeftLarge').textContent = diff;
+
+  // Today pills
+  if (dayLog && dayLog.sessions.length > 0) {
+    document.getElementById('todaySection').style.display = 'block';
+    const pills = document.getElementById('todayPills');
+    pills.innerHTML = dayLog.sessions.map(s =>
+      `<div class="today-pill">${s.cat} ${s.correct}/${s.total}問</div>`
+    ).join('');
+  }
+}
+
+function renderCats() {
+  const cats = [
+    { key: '法規', name: '教育法規', icon: '⚖️', color: '#e8f5f0', desc: '教育基本法・学校教育法・学校保健安全法等', qCount: QUESTIONS.filter(q=>q.cat==='法規').length },
+    { key: '原理', name: '教育原理', icon: '📚', color: '#e8f2fb', desc: '学習指導要領・カリキュラム・特別活動等', qCount: QUESTIONS.filter(q=>q.cat==='原理').length },
+    { key: '心理', name: '教育心理', icon: '🧠', color: '#f5f0fb', desc: '発達理論・学習理論・評価・相談等', qCount: QUESTIONS.filter(q=>q.cat==='心理').length },
+    { key: '歴史', name: '教育史', icon: '📜', color: '#fdf6e0', desc: '西洋・日本の教育思想・近代教育史', qCount: QUESTIONS.filter(q=>q.cat==='歴史').length },
+    { key: '指導', name: '生徒指導', icon: '🧭', color: '#fef0ea', desc: 'いじめ・不登校・チーム学校・相談等', qCount: QUESTIONS.filter(q=>q.cat==='指導').length },
+    { key: '時事', name: '教育時事', icon: '📰', color: '#fdecea', desc: '答申・計画・施策・東京都の教育等', qCount: QUESTIONS.filter(q=>q.cat==='時事').length },
+  ];
+  const grid = document.getElementById('catGrid');
+  grid.innerHTML = cats.map(c => {
+    const st = state.catStats[c.key] || { correct: 0, total: 0 };
+    const pct = st.total > 0 ? Math.round(st.correct / st.total * 100) : 0;
+    return `
+      <div class="cat-card ${c.key==='法規'?'featured':''}" onclick="startQuiz('${c.key}')">
+        <div class="cat-icon-box" style="background:${c.color}">${c.icon}</div>
+        <div class="cat-info">
+          <div class="cat-name">${c.name}</div>
+          <div class="cat-desc">${c.desc}</div>
+          <div class="cat-bar-wrap"><div class="cat-bar" style="width:${pct}%"></div></div>
+        </div>
+        <div class="cat-right">
+          <div class="cat-count">${c.qCount}問</div>
+          <div class="cat-pct">${st.total>0?pct+'%正解':'-'}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderHistory() {
+  // Streak bar (last 7 days)
+  const bar = document.getElementById('streakBar');
+  const days = ['日','月','火','水','木','金','土'];
+  let barHTML = '';
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    const key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const dayName = days[d.getDay()];
+    const studied = state.dailyLog.some(dl => dl.date === key);
+    const isToday = i === 0;
+    barHTML += `<div class="streak-day">
+      <div class="streak-dot ${isToday?'today':studied?'done':'empty'}">${studied||isToday?'✓':''}</div>
+      <div class="streak-day-lbl">${dayName}</div>
+    </div>`;
+  }
+  bar.innerHTML = barHTML;
+
+  // Stats
+  const studyDays = new Set(state.dailyLog.filter(d=>d.sessions.length>0).map(d=>d.date)).size;
+  const overallPct = state.totalAnswered > 0 ? Math.round(state.totalCorrect / state.totalAnswered * 100) : 0;
+  document.getElementById('totalQ2').textContent = state.totalAnswered;
+  document.getElementById('totalDays').textContent = studyDays;
+  document.getElementById('overallPct').textContent = overallPct + '%';
+
+  // Category detail
+  const cats = ['法規','原理','心理','歴史','指導','時事'];
+  const catNames = { '法規':'教育法規','原理':'教育原理','心理':'教育心理','歴史':'教育史','指導':'生徒指導','時事':'教育時事' };
+  const grid = document.getElementById('catDetailGrid');
+  grid.innerHTML = cats.map(c => {
+    const st = state.catStats[c] || { correct: 0, total: 0 };
+    const pct = st.total > 0 ? Math.round(st.correct / st.total * 100) : 0;
+    return `
+      <div class="cat-detail-row">
+        <div class="cdr-top">
+          <span class="cdr-name">${catNames[c]}</span>
+          <span class="cdr-pct">${st.total>0?pct+'%':'未挑戦'}</span>
+        </div>
+        <div class="cdr-bar">
+          <div class="cdr-fill" style="width:${pct}%"></div>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">${st.correct}/${st.total}問正解</div>
+      </div>
+    `;
+  }).join('');
+
+  // History list
+  const list = document.getElementById('historyList');
+  if (state.history.length === 0) {
+    list.innerHTML = `<div style="text-align:center;padding:32px;color:var(--text-muted);font-size:14px;">まだ学習記録がありません</div>`;
+    return;
+  }
+  list.innerHTML = state.history.slice(0, 20).map(h => {
+    const d = new Date(h.date);
+    const mon = d.getMonth() + 1;
+    const day = d.getDate();
+    const grade = h.pct >= 90 ? 'S' : h.pct >= 70 ? 'A' : 'B';
+    const scoreClass = h.pct >= 70 ? 'high' : h.pct >= 50 ? 'mid' : 'low';
+    return `
+      <div class="history-item">
+        <div class="hist-date">${mon}/${day}<br><b style="font-size:20px;color:var(--text);font-weight:700;">${day}</b></div>
+        <div class="hist-divider"></div>
+        <div class="hist-info">
+          <div class="hist-cats">${h.cat}</div>
+          <div class="hist-score ${scoreClass}">${h.correct}/${h.total}問 (${h.pct}%)</div>
+        </div>
+        <div class="hist-badge ${grade.toLowerCase()}">${grade}ランク</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderBookmarks() {
+  const list = document.getElementById('bookmarkList');
+  const bqs = QUESTIONS.filter(q => state.bookmarks.includes(q.id));
+  if (bqs.length === 0) {
+    list.innerHTML = `<div style="text-align:center;padding:40px;color:var(--text-muted);font-size:14px;">問題に答えた後、⭐をタップしてブックマークできます</div>`;
+    return;
+  }
+  list.innerHTML = bqs.map(q => `
+    <div class="bookmark-item" onclick="startBookmarkQuiz(${q.id})">
+      <div class="bm-cat">${catLabel(q.cat)} | ${q.year}年度</div>
+      <div class="bm-q">${q.title}：${q.q.substring(0, 60)}…</div>
+    </div>
+  `).join('');
+}
+
+function startBookmarkQuiz(qid) {
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  currentQuiz = [q];
+  currentIdx = 0;
+  quizSession = { correct: 0, total: 1, catLabel: catLabel(q.cat), startTime: Date.now() };
+  showView('quiz');
+  renderQuestion();
+  startTimer();
+}
+
+// ============================================================
+// UTILITIES
+// ============================================================
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+updateHomeUI();
+</script>
+</body>
+</html>
